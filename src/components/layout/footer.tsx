@@ -1,9 +1,9 @@
 import { LuGithub, LuLinkedin, LuMail } from "react-icons/lu"
 
 const socialLinks = [
-	{ href: "https://github.com/tivakamtafw", icon: LuGithub, label: "GitHub" },
-	{ href: "https://aedin.com/in/tivakamtafw", icon: LuLinkedin, label: "aedIn" },
-	{ href: "mailto:hello@tivakamtafw.dev", icon: LuMail, label: "Email" },
+	{ href: "https://github.com/kamtafw", icon: LuGithub, label: "GitHub" },
+	{ href: "https://linkedin.com/in/salvation-tiva", icon: LuLinkedin, label: "LinkedIn" },
+	{ href: "mailto:tivasalvation@gmail.com", icon: LuMail, label: "Email" },
 ]
 
 export function Footer() {
@@ -21,14 +21,14 @@ export function Footer() {
 					{/* Footer Links */}
 					<div className="flex items-center gap-6">
 						<a
-							href="#styleguide"
+							href="/#home"
 							className="font-mono text-sm text-muted-foreground hover:text-primary transition-colors"
 						>
-							Styleguide
+							Back to top ↑
 						</a>
 					</div>
 
-					{/* Social as */}
+					{/* Social Links */}
 					<div className="flex items-center gap-4">
 						{socialLinks.map((link) => (
 							<a

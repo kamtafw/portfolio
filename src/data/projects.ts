@@ -7,9 +7,31 @@ export interface Project {
 	fullDescription: string
 	challenges: string[]
 	features: string[]
+	status?: "In progress"
 }
 
 export const projects: Project[] = [
+	{
+		name: "Event-Driven Logistics Service Mesh",
+		slug: "event-driven-logistics-mesh",
+		status: "In progress",
+		description:
+			"Building a resilient service mesh for high-frequency logistics operations, with reliable event delivery and visibility across the order lifecycle.",
+		stack: ["Go", "Kafka", "Kubernetes", "PostgreSQL", "OpenTelemetry"],
+		impact: "Current focus: outbox patterns, sagas, and observability at scale",
+		fullDescription:
+			"My current engineering exploration focuses on event-driven logistics: coordinating independent services without losing events or leaving workflows in an inconsistent state. The work brings together transactional outbox delivery, saga-based coordination, and end-to-end observability.",
+		challenges: [
+			"Reliable event delivery across service boundaries",
+			"Recovering partially completed logistics workflows",
+			"Tracing an order across asynchronous services",
+		],
+		features: [
+			"Transactional outbox pattern",
+			"Saga-based workflow coordination",
+			"Distributed tracing and service health monitoring",
+		],
+	},
 	{
 		name: "Distributed Inventory & Order Platform",
 		slug: "distributed-inventory-platform",
@@ -125,3 +147,5 @@ export const projects: Project[] = [
 export const projectsBySlug: Record<string, Project> = Object.fromEntries(
 	projects.map((p) => [p.slug, p]),
 )
+
+export const featuredProjects = projects.slice(0, 3)

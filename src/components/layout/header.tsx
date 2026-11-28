@@ -1,85 +1,75 @@
-import { cn } from "@/lib/utils"
-import { ThemeToggle } from "@/components/theme/theme-toggle"
-import { Menu } from "lucide-react"
-import { Sheet, SheetContent, SheetTrigger, SheetClose } from "@/components/ui/sheet"
-import { Button } from "@/components/ui/button"
 import { useState } from "react"
+import { Menu, Terminal } from "lucide-react"
+import { Sheet, SheetContent, SheetTrigger, SheetClose, SheetTitle } from "@/components/ui/sheet"
+import { Button } from "@/components/ui/button"
+import { ThemeToggle } from "@/components/theme/theme-toggle"
 
 const navItems = [
-	{ href: "#hero", label: "Home" },
-	{ href: "#work", label: "Work" },
-	{ href: "#about", label: "About" },
-	{ href: "#contact", label: "Contact" },
+	{ href: "/#projects", label: "Projects" },
+	{ href: "/#about", label: "About" },
+	{ href: "/#contact", label: "Contact" },
+	{ href: "/#support", label: "Support" },
 ]
 
 export function Header() {
 	const [isOpen, setIsOpen] = useState(false)
-
 	return (
-		<header className="fixed top-0 left-0 right-0 z-50 border-b border-border bg-background/80 backdrop-blur-md">
+		<header className="fixed inset-x-0 top-0 z-50 border-b border-border bg-background/90 backdrop-blur-md">
 			<div className="container flex h-16 items-center justify-between">
-				{/* Logo */}
 				<a
-					href="#hero"
-					className="font-mono text-sm font-medium text-primary hover:opacity-80 transition-opacity"
+					href="/#home"
+					className="flex items-center gap-2 font-mono text-sm font-medium text-primary"
 				>
-					{"<tiva />"}
-					{/* NOTE: name should change from tiva -> salvation -> kamtafw  */}
+					<Terminal className="h-4 w-4" />
+					tiva<span className="text-muted-foreground">/ portfolio</span>
 				</a>
-
-				{/* Desktop Navigation */}
-				<nav className="hidden md:flex items-center gap-8">
-					{navItems.map((item) => (
-						<a
-							key={item.href}
-							href={item.href}
-							className={cn(
-								"font-mono text-sm transition-colors hover:text-primary link-underline",
-								location.pathname === item.href ? "text-primary" : "text-muted-foreground",
-								// NOTE: section name should be highlighted anytime users scrolls to that position
-							)}
-						>
-							{item.label}
-						</a>
-					))}
-					<ThemeToggle />
-				</nav>
-
-				{/* Mobile Menu */}
-				<Sheet open={isOpen} onOpenChange={setIsOpen}>
-					<SheetTrigger asChild className="md:hidden">
-						<Button variant="ghost" size="icon" className="text-foreground">
-							<Menu className="h-5 w-5" />
-							<span className="sr-only">Toggle menu</span>
+				<div className="flex items-center gap-2">
+					<nav aria-label="Main navigation" className="mr-4 hidden items-center gap-6 md:flex">
+						{navItems.map((item) => (
+							<Button
+								key={item.href}
+								asChild
+								variant="link"
+								className="h-auto p-0 font-mono text-xs text-muted-foreground"
+							>
+								<a href={item.href}>{item.label}</a>
+							</Button>
+						))}
+						<Button asChild variant="outline" size="sm" className="font-mono text-xs">
+							<a href="/#terminal">
+								<Terminal />
+								Terminal
+							</a>
 						</Button>
-					</SheetTrigger>
-					<SheetContent side="right" className="w-72 bg-background border-border">
-						<div className="flex flex-col gap-6 mt-8">
-							<div className="font-mono text-sm text-primary mb-4">{"// Navigation"}</div>
-							{navItems.map((item) => (
-								<SheetClose asChild key={item.href}>
-									<a
-										href={item.href}
-										className={cn(
-											"font-mono text-lg transition-colors hover:text-primary py-2",
-											location.pathname === item.href ? "text-primary" : "text-muted-foreground",
-										)}
-										onClick={() => setIsOpen(false)}
-									>
-										<span className="text-primary mr-2">→</span>
-										{item.label}
-									</a>
-								</SheetClose>
-							))}
-							<div className="pt-6 border-t border-border">
-								<div className="flex items-center justify-between">
-									<span className="font-mono text-sm text-muted-foreground">Theme</span>
-									<ThemeToggle />
-								</div>
-							</div>
-						</div>
-					</SheetContent>
-				</Sheet>
+					</nav>
+					<ThemeToggle />
+					<Sheet open={isOpen} onOpenChange={setIsOpen}>
+						<SheetTrigger asChild>
+							<Button
+								variant="ghost"
+								size="icon"
+								className="md:hidden"
+								aria-label="Open navigation"
+							>
+								<Menu />
+							</Button>
+						</SheetTrigger>
+						<SheetContent className="w-72">
+							<SheetTitle className="font-mono text-primary">tiva / portfolio</SheetTitle>
+							<nav aria-label="Mobile navigation" className="mt-8 flex flex-col gap-5">
+								{[...navItems, { href: "/#terminal", label: "Terminal" }].map((item) => (
+									<SheetClose asChild key={item.href}>
+										<Button asChild variant="link" className="justify-start font-mono">
+											<a href={item.href} onClick={() => setIsOpen(false)}>
+												{item.label}
+											</a>
+										</Button>
+									</SheetClose>
+								))}
+							</nav>
+						</SheetContent>
+					</Sheet>
+				</div>
 			</div>
 		</header>
 	)

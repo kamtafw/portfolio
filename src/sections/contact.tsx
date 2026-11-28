@@ -1,4 +1,4 @@
-import { CodeDivider } from "@/components/ui/code-divider"
+import { CodeDivider } from "@/components/portfolio/code-divider"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Textarea } from "@/components/ui/textarea"

@@ -1,5 +1,5 @@
-import { CodeDivider } from "@/components/ui/code-divider"
-import { TechTag } from "@/components/ui/tech-tag"
+import { CodeDivider } from "@/components/portfolio/code-divider"
+import { TechTag } from "@/components/portfolio/tech-tag"
 import { Button } from "@/components/ui/button"
 import { Download, BookOpen, Gamepad2, Map, Music, Dumbbell } from "lucide-react"
 

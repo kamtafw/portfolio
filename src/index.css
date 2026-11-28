@@ -10,8 +10,6 @@ All colors MUST be HSL.
 Light theme is default; .dark class switches to dark mode.
 */
 
-@plugin "tailwindcss-animate";
-
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
@@ -50,7 +48,7 @@ Light theme is default; .dark class switches to dark mode.
 	--input: #d7dfea;
 	--ring: #00b81f;
 
-	--radius: 0.625rem;
+	--radius: 0.375rem;
 
 	/* Sidebar */
 	--sidebar-background: #fafafa;
@@ -104,9 +102,9 @@ Light theme is default; .dark class switches to dark mode.
 }
 
 @theme inline {
-	--font-sans: "Geist Variable", sans-serif;
-	--font-heading: var(--font-sans);
-	--font-mono: "JetBrains Mono", "monospace";
+	--font-sans: Inter, system-ui, sans-serif;
+	--font-heading: Inter, system-ui, sans-serif;
+	--font-mono: "JetBrains Mono", monospace;
 
 	--color-border: var(--border);
 	--color-input: var(--input);
@@ -161,11 +159,6 @@ Light theme is default; .dark class switches to dark mode.
 
 	--animate-fade-in-up: fade-in-up 0.5s ease-out forwards;
 	--animate-fade-in: fade-in 0.3s ease-out forwards;
-	--color-chart-5: var(--chart-5);
-	--color-chart-4: var(--chart-4);
-	--color-chart-3: var(--chart-3);
-	--color-chart-2: var(--chart-2);
-	--color-chart-1: var(--chart-1);
 
 	@keyframes accordion-down {
 		from {
@@ -220,23 +213,25 @@ Light theme is default; .dark class switches to dark mode.
 			opacity: 1;
 		}
 	}
+}
 
-	--radius-xl: calc(var(--radius) * 1.4);
+@utility container {
+	width: 100%;
+	margin-inline: auto;
+	padding-inline: 2rem;
 
-	--radius-2xl: calc(var(--radius) * 1.8);
-
-	--radius-3xl: calc(var(--radius) * 2.2);
-
-	--radius-4xl: calc(var(--radius) * 2.6);
+	@media (width >= 640px) {
+		max-width: 1040px;
+	}
 }
 
 @layer base {
 	* {
-		@apply border-border outline-ring/50;
+		@apply border-border;
 	}
 
 	body {
-		@apply font-sans antialiased bg-background text-foreground;
+		@apply bg-background text-foreground font-sans antialiased;
 	}
 
 	h1,
@@ -245,7 +240,8 @@ Light theme is default; .dark class switches to dark mode.
 	h4,
 	h5,
 	h6 {
-		@apply font-heading font-semibold tracking-tight;
+		@apply font-heading font-semibold;
+		letter-spacing: 0;
 	}
 
 	/* Custom scrollbar */
@@ -265,30 +261,18 @@ Light theme is default; .dark class switches to dark mode.
 	::-webkit-scrollbar-thumb:hover {
 		@apply bg-muted-foreground;
 	}
-	html {
-		@apply font-sans;
-	}
 }
-
-/* Blinking cursor */
-
-@utility animate-blink {
-	animation: blink 1s step-end infinite;
-}
-
-/* Subtle glow */
 
 @utility glow-primary {
-	box-shadow: 0 0 20px hsl(var(--primary) / 0.3);
+	box-shadow: 0 0 20px var(--primary) / 0.3;
 }
 
 /* Technical grid background */
 
 @utility bg-grid {
 	background-image:
-		linear-gradient(hsl(var(--border) / 0.6) 1px, transparent 1px),
-		linear-gradient(90deg, hsl(var(--border) / 0.6) 1px, transparent 1px);
-
+		linear-gradient(var(--border) / 0.6 1px, transparent 1px),
+		linear-gradient(90deg, var(--border) / 0.6 1px, transparent 1px);
 	background-size: 50px 50px;
 }
 
@@ -299,7 +283,7 @@ Light theme is default; .dark class switches to dark mode.
 
 	&:hover {
 		transform: translateY(-0.25rem);
-		box-shadow: 0 10px 40px hsl(var(--primary) / 0.12);
+		box-shadow: 0 10px 40px var(--primary) / 0.12;
 	}
 }
 
@@ -313,12 +297,9 @@ Light theme is default; .dark class switches to dark mode.
 		position: absolute;
 		bottom: 0;
 		left: 0;
-
 		width: 0;
 		height: 1px;
-
-		background-color: hsl(var(--primary));
-
+		background-color: var(--primary);
 		transition: all 300ms;
 	}
 
@@ -343,6 +324,41 @@ Light theme is default; .dark class switches to dark mode.
 
 @utility stagger-4 {
 	animation-delay: 0.4s;
+}
+
+html {
+	scroll-behavior: smooth;
+	scroll-padding-top: 88px;
+}
+
+section[id],
+#terminal {
+	scroll-margin-top: 88px;
+}
+
+/* Blinking cursor */
+.animate-blink {
+	animation: blink 1s step-end infinite;
+}
+
+/* Code-style text */
+.font-mono {
+	font-family: "JetBrains Mono", monospace;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	html {
+		scroll-behavior: auto;
+	}
+
+	.animate-blink {
+		animation: none;
+	}
+
+	.animate-fade-in-up {
+		animation: none;
+		opacity: 1;
+	}
 }
 
 /* Container */
