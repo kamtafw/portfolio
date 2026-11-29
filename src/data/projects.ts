@@ -1,10 +1,9 @@
 export interface Project {
 	name: string
 	slug: string
-	description: string
+	description: string[]
 	stack: string[]
 	impact: string
-	fullDescription: string
 	challenges: string[]
 	features: string[]
 	status?: "In progress"
@@ -12,15 +11,16 @@ export interface Project {
 
 export const projects: Project[] = [
 	{
-		name: "Event-Driven Logistics Service Mesh",
-		slug: "event-driven-logistics-mesh",
+		name: "Book Flight",
+		slug: "book-flight",
 		status: "In progress",
-		description:
-			"Building a resilient service mesh for high-frequency logistics operations, with reliable event delivery and visibility across the order lifecycle.",
-		stack: ["Go", "Kafka", "Kubernetes", "PostgreSQL", "OpenTelemetry"],
+		description: [
+			"A Nigeria-first, internationally capable flight-booking application supporting domestic and international travel, built with a focus on delivering a reliable booking experience beyond appealing visuals.",
+			"My engineering approach emphasize clearly defined system boundaries and contracts between the application and its external dependencies, including Duffel, its flight inventory provider, and the payment service. This will help manage complex booking data and handle integration failures and unexpected quirks gracefully.",
+			"Anticipate the final product. I'm working to create a reliable and fault-tolerant flight-booking experience.",
+		],
+		stack: ["TypeScript", "Kafka", "Kubernetes", "PostgreSQL", "OpenTelemetry"],
 		impact: "Current focus: outbox patterns, sagas, and observability at scale",
-		fullDescription:
-			"My current engineering exploration focuses on event-driven logistics: coordinating independent services without losing events or leaving workflows in an inconsistent state. The work brings together transactional outbox delivery, saga-based coordination, and end-to-end observability.",
 		challenges: [
 			"Reliable event delivery across service boundaries",
 			"Recovering partially completed logistics workflows",
@@ -33,14 +33,13 @@ export const projects: Project[] = [
 		],
 	},
 	{
-		name: "Distributed Inventory & Order Platform",
-		slug: "distributed-inventory-platform",
-		description:
-			"Fullstack platform handling real-time inventory, order orchestration, and multi-warehouse fulfillment for a high-traffic e-commerce operation.",
+		name: "Vantage",
+		slug: "vantage",
+		description: [
+			"An offline-first Field Inspector platform I designed and built for users operating in low-connectivity environments. The full-stack architecture supports uninterrupted inspection workflows through local data persistence, background synchronization, and conflict resolution. All to say, it ensures data integrity even under unreliable network conditions.",
+		],
 		stack: ["React", "TypeScript", "Node.js", "PostgreSQL", "Redis", "AWS"],
 		impact: "99.99% uptime, 45% faster order fulfillment",
-		fullDescription:
-			"Designed and built a distributed inventory and order management platform that synchronizes stock levels across multiple warehouses in real time. The system handles high-concurrency order placement, reservation logic, and fulfillment routing while maintaining strong consistency guarantees for critical business operations. I led architecture decisions across the frontend SPA, REST/GraphQL API layer, event-driven background workers, and PostgreSQL schema design.",
 		challenges: [
 			"Preventing oversold inventory during flash-sale traffic spikes",
 			"Maintaining data consistency across warehouse services with eventual dependencies",
@@ -55,14 +54,13 @@ export const projects: Project[] = [
 		],
 	},
 	{
-		name: "Real-Time Collaborative Code Review",
-		slug: "realtime-code-review-platform",
-		description:
+		name: "ILERA",
+		slug: "ilera",
+		description: [
 			"A WebSocket-powered code review tool enabling teams to discuss, annotate, and resolve code changes together in real time.",
+		],
 		stack: ["Next.js", "TypeScript", "WebSockets", "PostgreSQL", "Redis", "Prisma"],
 		impact: "60% faster review cycles, improved team collaboration",
-		fullDescription:
-			"Built a collaborative code review platform where engineering teams can leave inline comments, start threaded discussions, and see cursor presence and updates live. The application integrates with Git providers, parses diff data for rich visual review, and uses WebSockets for sub-second state synchronization across clients.",
 		challenges: [
 			"Synchronizing comment threads across multiple connected clients without conflicts",
 			"Rendering large diffs performantly in the browser",
@@ -79,12 +77,11 @@ export const projects: Project[] = [
 	{
 		name: "Fintech API Gateway & Service Mesh",
 		slug: "fintech-api-gateway",
-		description:
+		description: [
 			"API gateway and service mesh for a fintech platform, handling authentication, rate limiting, observability, and resilient inter-service communication.",
+		],
 		stack: ["Go", "Kubernetes", "gRPC", "Kafka", "PostgreSQL", "Prometheus"],
 		impact: "40% latency reduction, 10x throughput improvement",
-		fullDescription:
-			"Architected and implemented the API gateway and service mesh layer for a regulated fintech platform. The gateway centralizes authentication, request routing, rate limiting, and audit logging, while the service mesh provides mutual TLS, circuit breakers, and distributed tracing between internal microservices.",
 		challenges: [
 			"Enforcing strict authentication and audit requirements without hurting latency",
 			"Implementing circuit breakers and retries across 20+ interdependent services",
@@ -101,12 +98,11 @@ export const projects: Project[] = [
 	{
 		name: "Internal Design System & Component Library",
 		slug: "internal-design-system",
-		description:
+		description: [
 			"Company-wide design system with accessible components, design tokens, and living documentation used across multiple product teams.",
+		],
 		stack: ["React", "TypeScript", "Storybook", "Tailwind CSS", "Figma API"],
 		impact: "50% reduction in UI development time",
-		fullDescription:
-			"Developed and maintained an internal design system adopted by 50+ developers across eight product teams. The library includes accessible components, design tokens, theming utilities, and a Storybook documentation site. I also built a Figma-to-code bridge that keeps design tokens in sync between design files and the codebase.",
 		challenges: [
 			"Balancing flexibility with consistency across diverse product needs",
 			"Meeting WCAG 2.1 AA accessibility standards for every component",
@@ -123,12 +119,11 @@ export const projects: Project[] = [
 	{
 		name: "AI Documentation Assistant",
 		slug: "ai-documentation-assistant",
-		description:
+		description: [
 			"LLM-based tool that indexes codebases, generates contextual documentation, answers developer questions, and suggests code improvements.",
+		],
 		stack: ["Python", "FastAPI", "React", "OpenAI API", "PostgreSQL", "pgvector"],
 		impact: "70% reduction in documentation overhead",
-		fullDescription:
-			"Created an AI documentation assistant that parses code repositories, builds a searchable vector index of functions and modules, and answers natural-language questions for engineering teams. The product includes a React chat interface, a FastAPI backend, and an embedding pipeline that keeps the knowledge base current as code changes.",
 		challenges: [
 			"Chunking and embedding large codebases while preserving context",
 			"Reducing hallucinations by grounding LLM answers in retrieved code",

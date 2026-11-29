@@ -20,7 +20,7 @@ export function ThemeToggle() {
 			size="icon"
 			onClick={() => setTheme(nextTheme)}
 			aria-label={`Switch to ${nextTheme} theme`}
-			className="text-muted-foreground hover:text-primary transition-colors"
+			className="text-muted-foreground hover:text-primary-foreground transition-colors"
 		>
 			{resolvedTheme === "dark" ? <Sun className="h-5 w-5" /> : <Moon className="h-5 w-5" />}
 		</Button>

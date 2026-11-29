@@ -29,18 +29,21 @@ const socialLinks = [
 
 export default function Contact() {
 	return (
-		<section id="contact" className="py-20">
+		<section id="contact" className="border-t border-border py-16">
 			<div className="container">
 				{/* Page Header */}
 				<div className="max-w-2xl mb-12">
-					<h1 className="text-3xl md:text-4xl font-bold text-foreground mb-4">Contact</h1>
+					<p className="mb-3 font-mono text-xs text-primary">03 / start a conversation</p>
+					<h2 className="text-2xl sm:text-3xl font-bold text-foreground mb-4">
+						Let's build something together.
+					</h2>
 					<p className="text-muted-foreground leading-relaxed">
 						Have a project, role, or idea in mind? I'm always open to interesting conversations
 						about fullstack engineering, systems design, and product work.
 					</p>
 				</div>
 
-				<div className="grid gap-16 lg:grid-cols-2">
+				<div className="grid gap-10 lg:grid-cols-2">
 					{/* Contact Form */}
 					<div>
 						<CodeDivider label="Send a Message" />
@@ -131,17 +134,6 @@ export default function Contact() {
 									<Download className="ml-2 h-4 w-4" />
 								</a>
 							</Button>
-						</div>
-
-						{/* Availability */}
-						<div className="mt-6 p-4 bg-card border border-border rounded-lg">
-							<p className="font-mono text-xs text-muted-foreground mb-2">
-								<span className="text-primary">/*</span> Availability{" "}
-								<span className="text-primary">*/</span>
-							</p>
-							<p className="text-sm text-foreground">
-								Currently open to full-time, contract, and advisory opportunities.
-							</p>
 						</div>
 					</div>
 				</div>

@@ -35,9 +35,9 @@ export function FeaturedProjects() {
 							</span>
 						)}
 
-						<p className="text-sm leading-relaxed text-muted-foreground mb-4">
-							{currentProject.description}
-						</p>
+						{currentProject.description.map((text) => (
+							<p className="text-sm leading-relaxed text-muted-foreground mb-4">{text}</p>
+						))}
 
 						<div className="pt-4 border-t border-border">
 							<span className="font-mono text-xs text-primary">
@@ -86,7 +86,7 @@ export function FeaturedProjects() {
 							<DialogHeader>
 								<DialogTitle className="pr-5 leading-snug">{selected.name}</DialogTitle>
 								<DialogDescription className="pt-3 leading-relaxed">
-									{selected.fullDescription}
+									{selected.description}
 								</DialogDescription>
 							</DialogHeader>
 							<h3 className="mt-3 font-mono text-sm text-primary">Engineering challenges</h3>

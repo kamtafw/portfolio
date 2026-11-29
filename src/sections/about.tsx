@@ -56,23 +56,20 @@ const hobbies = [
 
 export default function About() {
 	return (
-		<section id="about" className="py-20">
+		<section id="about" className="py-16">
 			<div className="container">
-				{/* Page Header */}
-				<div className="max-w-3xl mb-12 opacity-0 animate-fade-in-up">
-					<h1 className="text-3xl md:text-4xl font-bold text-foreground mb-4">About</h1>
+				<div className="mb-8 flex flex-wrap items-end gap-3">
+					<div>
+						<p className="mb-3 font-mono text-xs text-primary">
+							03 / the person behind the product
+						</p>
+						<h2 className="text-2xl sm:text-3xl">About me</h2>
+					</div>
 				</div>
 
 				<div className="grid gap-16 lg:grid-cols-3">
 					{/* Main Content */}
 					<div className="lg:col-span-2 space-y-6">
-						{/* Developer Photo */}
-						<div className="mb-8 opacity-0 animate-fade-in-up stagger-1">
-							<div className="relative w-32 h-32 md:w-40 md:h-40 rounded-lg overflow-hidden border-2 border-primary/30 transition-all duration-300 hover:border-primary bg-card flex items-center justify-center">
-								<span className="font-mono text-4xl text-primary">TS</span>
-							</div>
-						</div>
-
 						<div className="opacity-0 animate-fade-in-up stagger-1">
 							<p className="text-lg text-foreground leading-relaxed">
 								I'm <span className="text-primary font-medium">Tiva Salvation Kamtafw</span>, a
