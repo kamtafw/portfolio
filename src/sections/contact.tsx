@@ -45,17 +45,17 @@ export default function Contact() {
 			className="border-t border-border py-16"
 		>
 			<div ref={container} className="container">
-				<SectionHeader title="Get in touch" sub="04 / connect with me" />
+				<SectionHeader title="Get in touch" sub="04 / connect with me" centered />
 
-				<div className="max-w-2xl mb-4">
+				<div className="mx-auto mb-4 max-w-2xl text-center">
 					<p className="text-muted-foreground leading-relaxed">
 						Feel free to email me with your questions, project ideas or just to say hello!
 					</p>
 				</div>
 
-				<div className="grid gap-10 lg:grid-cols-2">
+				<div className="grid gap-10">
 					{/* Contact Form */}
-					<div>
+					<div className="mx-auto w-full max-w-[29.25rem]">
 						<CodeDivider label="Send a Message" />
 
 						<form data-stagger onSubmit={() => {}} className="space-y-6">
@@ -108,32 +108,44 @@ export default function Contact() {
 
 					{/* Social Links */}
 					<div>
-						<CodeDivider label="Connect" />
+						<div className="mx-auto max-w-[29.25rem]">
+							<CodeDivider label="Connect" />
+						</div>
 
-						<div ref={links} data-stagger className="space-y-6">
-							{socialLinks.map((link) => (
-								<div key={link.label} data-stagger-item>
-									<div {...itemProps}>
-										<a
-											data-card
-											href={link.href}
-											target="_blank"
-											rel="noopener noreferrer"
-											className="flex items-center gap-4 p-4 bg-card border border-border rounded-lg hover:border-primary/50 transition-colors group"
-										>
-											<div className="flex items-center justify-center w-12 h-12 bg-secondary rounded-lg group-hover:bg-primary/10 transition-colors">
-												<link.icon className="h-5 w-5 text-muted-foreground group-hover:text-primary transition-colors" />
-											</div>
-											<div>
-												<p className="font-mono text-sm text-foreground group-hover:text-primary transition-colors">
-													{link.label}
-												</p>
-												<p className="font-mono text-xs text-muted-foreground">{link.handle}</p>
-											</div>
-										</a>
+						<div
+							ref={links}
+							data-stagger
+							className="flex flex-col gap-4 sm:flex-row sm:flex-wrap sm:justify-center"
+						>
+							{socialLinks.map((link) => {
+								const external = link.href.startsWith("http")
+
+								return (
+									<div key={link.label} data-stagger-item className="flex flex-col">
+										<div {...itemProps} className="flex flex-1 flex-col">
+											<a
+												data-card
+												href={link.href}
+												target={external ? "_blank" : undefined}
+												rel={external ? "noopener noreferrer" : undefined}
+												className="group card-shade flex flex-1 items-center gap-4 rounded-xl border border-border bg-card px-5 py-4 transition-[border-color,box-shadow] duration-300"
+											>
+												<span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-primary/20 bg-primary/10 text-primary">
+													<link.icon aria-hidden="true" className="h-5 w-5" />
+												</span>
+												<span className="min-w-0">
+													<span className="block font-mono text-xs text-muted-foreground">
+														{link.label}
+													</span>
+													<span className="block break-all text-sm font-medium text-foreground transition-colors group-hover:text-primary">
+														{link.handle}
+													</span>
+												</span>
+											</a>
+										</div>
 									</div>
-								</div>
-							))}
+								)
+							})}
 						</div>
 					</div>
 				</div>

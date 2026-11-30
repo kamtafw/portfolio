@@ -124,101 +124,109 @@
 	/* --------------------------------------- */
 }
 
+::selection {
+	background: color-mix(in srgb, var(--primary) 28%, transparent);
+}
+
 :root {
-	/* Light theme - clean paper/white surfaces */
-	--background: #fafafa;
-	--foreground: #0f1729;
+	color-scheme: light;
+
+	/* Light theme - cool white surfaces with a steel blue accent */
+	--background: #f7f9fc;
+	--foreground: #0f172a;
 
 	/* Card backgrounds - pure white */
 	--card: #ffffff;
-	--card-foreground: #0f1729;
+	--card-foreground: #0f172a;
 
 	--popover: #ffffff;
-	--popover-foreground: #0f1729;
+	--popover-foreground: #0f172a;
 
-	/* Primary - Electric Green accent */
-	--primary: #00b81f;
+	/* Primary - Steel blue */
+	--primary: #2d599a;
 	--primary-foreground: #ffffff;
 
-	/* Secondary - Soft gray */
-	--secondary: #f3f5f7;
-	--secondary-foreground: #0f1729;
+	/* Secondary - Pale slate */
+	--secondary: #edf2f9;
+	--secondary-foreground: #0f172a;
 
-	/* Muted - Subtle gray */
-	--muted: #eaedf1;
-	--muted-foreground: #65758b;
+	/* Muted - Subtle slate */
+	--muted: #e5ecf6;
+	--muted-foreground: #55657e;
 
 	/* Accent - Same as primary for consistency */
-	--accent: #00b81f;
+	--accent: #2d599a;
 	--accent-foreground: #ffffff;
 
 	--destructive: #ef4343;
 	--destructive-foreground: #ffffff;
 
 	/* Borders - Subtle light lines */
-	--border: #d7dfea;
-	--input: #d7dfea;
-	--ring: #00b81f;
+	--border: #dbe3ef;
+	--input: #dbe3ef;
+	--ring: #2d599a;
 
 	/* Terminal */
 	--terminal-close: #f05656;
 	--terminal-minimize: #fbbd23;
 	--terminal-expand: #2db944;
-	--shadow-terminal: 0 24px 80px -24px #0f172959;
+	--shadow-terminal: 0 24px 80px -24px #0f172a59;
 
 	--radius: 0.375rem;
 
 	/* Sidebar */
-	--sidebar-background: #fafafa;
-	--sidebar-foreground: #0f1729;
-	--sidebar-primary: #00b81f;
+	--sidebar-background: #f7f9fc;
+	--sidebar-foreground: #0f172a;
+	--sidebar-primary: #2d599a;
 	--sidebar-primary-foreground: #ffffff;
-	--sidebar-accent: #f3f5f7;
-	--sidebar-accent-foreground: #0f1729;
-	--sidebar-border: #d7dfea;
-	--sidebar-ring: #00b81f;
+	--sidebar-accent: #edf2f9;
+	--sidebar-accent-foreground: #0f172a;
+	--sidebar-border: #dbe3ef;
+	--sidebar-ring: #2d599a;
 }
 
 .dark {
-	/* Dark theme - deep black/graphite */
-	--background: #0a0a0a;
-	--foreground: #fafafa;
+	color-scheme: dark;
 
-	--card: #121212;
-	--card-foreground: #fafafa;
+	/* Dark theme - deep navy, with a lighter blue for contrast */
+	--background: #0b1120;
+	--foreground: #e6edf7;
 
-	--popover: #121212;
-	--popover-foreground: #fafafa;
+	--card: #111a2e;
+	--card-foreground: #e6edf7;
 
-	--primary: #00ff2b;
-	--primary-foreground: #0a0a0a;
+	--popover: #111a2e;
+	--popover-foreground: #e6edf7;
 
-	--secondary: #1f1f1f;
-	--secondary-foreground: #fafafa;
+	--primary: #7aa7e8;
+	--primary-foreground: #0b1120;
 
-	--muted: #262626;
-	--muted-foreground: #999999;
+	--secondary: #1a253d;
+	--secondary-foreground: #e6edf7;
 
-	--accent: #00ff2b;
-	--accent-foreground: #0a0a0a;
+	--muted: #202c47;
+	--muted-foreground: #94a3bd;
+
+	--accent: #7aa7e8;
+	--accent-foreground: #0b1120;
 
 	--destructive: #7f1d1d;
 	--destructive-foreground: #fafafa;
 
-	--border: #2e2e2e;
-	--input: #2e2e2e;
-	--ring: #00ff2b;
+	--border: #23304a;
+	--input: #23304a;
+	--ring: #7aa7e8;
 
-	--shadow-terminal: 0 24px 80px -24px #000000a6;
+	--shadow-terminal: 0 24px 80px -24px #020617b3;
 
-	--sidebar-background: #0d0d0d;
-	--sidebar-foreground: #fafafa;
-	--sidebar-primary: #00ff2b;
-	--sidebar-primary-foreground: #0a0a0a;
-	--sidebar-accent: #1f1f1f;
-	--sidebar-accent-foreground: #fafafa;
-	--sidebar-border: #2e2e2e;
-	--sidebar-ring: #00ff2b;
+	--sidebar-background: #0e1526;
+	--sidebar-foreground: #e6edf7;
+	--sidebar-primary: #7aa7e8;
+	--sidebar-primary-foreground: #0b1120;
+	--sidebar-accent: #1a253d;
+	--sidebar-accent-foreground: #e6edf7;
+	--sidebar-border: #23304a;
+	--sidebar-ring: #7aa7e8;
 }
 
 @utility container {
@@ -295,7 +303,7 @@
 		box-shadow: 0 10px 40px color-mix(in srgb, var(--primary) 12%, transparent);
 	}
 
-	/* Accent bar on the left edge with a tint that fades to the right */
+	/* A very light tint from the top-left corner, shown on hover and keyboard focus */
 	.card-shade {
 		position: relative;
 		isolation: isolate;
@@ -305,19 +313,23 @@
 	.card-shade::before {
 		content: "";
 		position: absolute;
-		inset-block: 0;
-		left: 0;
+		inset: 0;
 		z-index: -1;
-		width: min(60%, 18rem);
 		pointer-events: none;
 		background: linear-gradient(
-			to right,
-			var(--primary) 0 3px,
-			color-mix(in srgb, var(--primary) 14%, transparent) 3px,
-			transparent
+			135deg,
+			color-mix(in srgb, var(--primary) 9%, transparent),
+			color-mix(in srgb, var(--primary) 3%, transparent) 45%,
+			transparent 75%
 		);
-		opacity: 0.65;
+		opacity: 0;
 		transition: opacity 0.3s ease;
+	}
+
+	.card-shade:hover,
+	.card-shade:focus-within {
+		border-color: color-mix(in srgb, var(--primary) 60%, transparent);
+		box-shadow: 0 18px 40px -24px color-mix(in srgb, var(--primary) 45%, transparent);
 	}
 
 	.card-shade:hover::before,

@@ -1,6 +1,5 @@
 import { ArrowUpRight } from "lucide-react"
 
-import { TechTag } from "@/components/portfolio/tech-tag"
 import type { Experience } from "@/data/experiences"
 
 export function ExperienceCard({
@@ -37,7 +36,7 @@ export function ExperienceCard({
 	return (
 		<article
 			data-card
-			className="group card-shade grid gap-3 rounded-lg border border-border bg-card p-6 transition-colors hover:border-primary/50 sm:grid-cols-[9rem_minmax(0,1fr)] sm:gap-6"
+			className="group card-shade grid gap-3 rounded-xl border border-border bg-card p-6 transition-[border-color,box-shadow] duration-300 sm:grid-cols-[9rem_minmax(0,1fr)] sm:gap-6"
 		>
 			<p className="font-mono text-xs uppercase text-muted-foreground sm:pt-1.5">{period}</p>
 
@@ -75,8 +74,7 @@ export function ExperienceCard({
 					{tags.map((tag) => (
 						<li
 							key={tag}
-							// Darkened green in light mode so small text stays readable
-							className="rounded-full bg-primary/10 px-3 py-1.5 font-mono text-xs text-[color-mix(in_srgb,var(--primary)_55%,var(--foreground))] dark:text-primary"
+							className="rounded-full bg-primary/10 px-3 py-1.5 font-mono text-xs text-primary"
 						>
 							{tag}
 						</li>
