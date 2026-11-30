@@ -27,13 +27,17 @@ export function SectionNavigationProvider({ children }: { children: ReactNode })
 
 		const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches
 		section.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" })
-		window.history.replaceState(null, "", `#${id}`)
 	}, [])
 
 	useEffect(() => {
 		const scrollToHash = () => {
 			const id = window.location.hash.slice(1)
-			if (isSectionId(id)) scrollToSection(id)
+			if (!isSectionId(id)) return
+
+			// Old links such as /#about still work, then the tag is removed from the URL
+			scrollToSection(id)
+			const { pathname, search } = window.location
+			window.history.replaceState(window.history.state, "", pathname + search)
 		}
 		const frame = window.requestAnimationFrame(scrollToHash)
 		window.addEventListener("hashchange", scrollToHash)

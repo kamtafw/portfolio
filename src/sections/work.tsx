@@ -11,7 +11,7 @@ export default function Work() {
 	const { registerSection } = useSectionNavigation()
 	const container = useReveal<HTMLDivElement>()
 	const list = useRef<HTMLOListElement>(null)
-	const { itemProps, listProps } = useHoverLift(list, { dimOthers: true })
+	const { itemProps } = useHoverLift(list)
 
 	return (
 		<section
@@ -22,7 +22,7 @@ export default function Work() {
 			<div ref={container} className="container">
 				<SectionHeader title="Professional work experience" sub="02 / work" />
 
-				<ol ref={list} className="grid gap-12" {...listProps}>
+				<ol ref={list} className="grid gap-5">
 					{experiences.map((experience) => (
 						<li key={experience.id} data-reveal>
 							<div {...itemProps}>

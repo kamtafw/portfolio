@@ -295,6 +295,36 @@
 		box-shadow: 0 10px 40px color-mix(in srgb, var(--primary) 12%, transparent);
 	}
 
+	/* Accent bar on the left edge with a tint that fades to the right */
+	.card-shade {
+		position: relative;
+		isolation: isolate;
+		overflow: hidden;
+	}
+
+	.card-shade::before {
+		content: "";
+		position: absolute;
+		inset-block: 0;
+		left: 0;
+		z-index: -1;
+		width: min(60%, 18rem);
+		pointer-events: none;
+		background: linear-gradient(
+			to right,
+			var(--primary) 0 3px,
+			color-mix(in srgb, var(--primary) 14%, transparent) 3px,
+			transparent
+		);
+		opacity: 0.65;
+		transition: opacity 0.3s ease;
+	}
+
+	.card-shade:hover::before,
+	.card-shade:focus-within::before {
+		opacity: 1;
+	}
+
 	.link-underline {
 		@apply relative;
 	}

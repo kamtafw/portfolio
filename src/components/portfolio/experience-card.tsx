@@ -1,3 +1,6 @@
+import { ArrowUpRight } from "lucide-react"
+
+import { TechTag } from "@/components/portfolio/tech-tag"
 import type { Experience } from "@/data/experiences"
 
 export function ExperienceCard({
@@ -9,39 +12,46 @@ export function ExperienceCard({
 	description,
 	tags,
 }: Experience) {
-	const title = `${role} · ${company}`
+	// Keeps the arrow on the same line as the last word of the company name
+	const words = company.split(" ")
+	const lastWord = words.pop()
+
+	const title = (
+		<>
+			{role} ·{" "}
+			<span className="font-mono font-medium">
+				{words.map((word) => `${word} `)}
+				<span className="whitespace-nowrap">
+					{lastWord}
+					{url && (
+						<ArrowUpRight
+							aria-hidden="true"
+							className="ml-2 inline-block h-4 w-4 text-muted-foreground transition-all group-hover:text-primary motion-safe:group-hover:-translate-y-0.5 motion-safe:group-hover:translate-x-1"
+						/>
+					)}
+				</span>
+			</span>
+		</>
+	)
 
 	return (
 		<article
 			data-card
-			className="group relative isolate grid gap-2 sm:grid-cols-[10rem_minmax(0,1fr)] sm:gap-6"
+			className="group card-shade grid gap-3 rounded-lg border border-border bg-card p-6 transition-colors hover:border-primary/50 sm:grid-cols-[9rem_minmax(0,1fr)] sm:gap-6"
 		>
-			{/* Hover background, faded in by useHoverLift */}
-			<div
-				data-panel
-				aria-hidden="true"
-				className="pointer-events-none absolute -inset-3 -z-10 rounded-lg border border-border bg-card opacity-0 shadow-lg sm:-inset-4"
-			/>
+			<p className="font-mono text-xs uppercase text-muted-foreground sm:pt-1.5">{period}</p>
 
-			<p className="pt-1 font-mono text-xs font-medium uppercase text-muted-foreground">{period}</p>
-
-			<div className="min-w-0 max-w-2xl">
-				<h3 className="text-lg leading-snug text-foreground">
+			<div className="min-w-0">
+				<h3 className="text-lg leading-snug text-foreground transition-colors group-hover:text-primary">
 					{url ? (
 						// The ::after overlay makes the whole card clickable
 						<a
 							href={url}
 							target="_blank"
 							rel="noopener noreferrer"
-							className="rounded-sm outline-offset-4 transition-colors after:absolute after:-inset-3 focus-visible:outline-2 focus-visible:outline-ring group-hover:text-primary sm:after:-inset-4"
+							className="rounded-sm outline-offset-4 after:absolute after:inset-0 focus-visible:outline-2 focus-visible:outline-ring"
 						>
 							{title}
-							<span
-								aria-hidden="true"
-								className="ml-2 inline-block transition-transform motion-safe:group-hover:-translate-y-1 motion-safe:group-hover:translate-x-1"
-							>
-								↗
-							</span>
 							<span className="sr-only"> (opens in a new tab)</span>
 						</a>
 					) : (
@@ -50,14 +60,14 @@ export function ExperienceCard({
 				</h3>
 
 				{previousRoles && (
-					<ul aria-label="Previous roles" className="text-lg leading-snug text-muted-foreground">
+					<ul aria-label="Previous roles" className="text-base leading-snug text-muted-foreground">
 						{previousRoles.map((previous) => (
 							<li key={previous}>{previous}</li>
 						))}
 					</ul>
 				)}
 
-				<p className="mt-2 text-sm leading-relaxed text-muted-foreground sm:text-base">
+				<p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted-foreground">
 					{description}
 				</p>
 

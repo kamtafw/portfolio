@@ -16,7 +16,7 @@ export function FeaturedProjects() {
 				<div {...itemProps}>
 					<article
 						data-card
-						className="group p-6 bg-card border border-border rounded-lg transition-colors hover:border-primary/50 hover:bg-card/80 cursor-pointer"
+						className="group card-shade p-6 bg-card border border-border rounded-lg transition-colors hover:border-primary/50 hover:bg-card/80 cursor-pointer"
 						data-featured-project
 					>
 						<div className="flex items-center mb-2 gap-4">
@@ -55,7 +55,7 @@ export function FeaturedProjects() {
 							<div {...itemProps}>
 								<article
 									data-card
-									className="group p-6 bg-card border border-border rounded-lg transition-colors hover:border-primary/50 hover:bg-card/80 cursor-pointer"
+									className="group card-shade p-6 bg-card border border-border rounded-lg transition-colors hover:border-primary/50 hover:bg-card/80 cursor-pointer"
 									data-featured-project
 								>
 									<div className="flex items-center mb-2 gap-4">
