@@ -5,17 +5,34 @@ import Projects from "./sections/projects"
 import Work from "./sections/work"
 import About from "./sections/about"
 import Contact from "./sections/contact"
+import { useGsapReveal } from "./hooks/use-gsap-reveal"
+import { TooltipProvider } from "./components/ui/tooltip"
+import { Toaster } from "sonner"
+import { SectionNavigationProvider } from "./components/layout/section-navigation"
+
+function Portfolio() {
+	useGsapReveal()
+
+	return (
+		<Layout>
+			<Home />
+			<Projects />
+			<Work />
+			<About />
+			<Contact />
+		</Layout>
+	)
+}
 
 const App = () => {
 	return (
 		<ThemeProvider>
-			<Layout>
-				<Home />
-				<Projects />
-				<Work />
-				<About />
-				<Contact />
-			</Layout>
+			<Toaster />
+			<TooltipProvider>
+				<SectionNavigationProvider>
+					<Portfolio />
+				</SectionNavigationProvider>
+			</TooltipProvider>
 		</ThemeProvider>
 	)
 }

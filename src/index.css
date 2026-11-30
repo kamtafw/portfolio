@@ -4,114 +4,17 @@
 @import "shadcn/tailwind.css";
 @import "@fontsource-variable/geist";
 
-/* Developer Portfolio Design System
-Technical, terminal-inspired aesthetic
-All colors MUST be HSL.
-Light theme is default; .dark class switches to dark mode.
-*/
-
 @custom-variant dark (&:where(.dark, .dark *));
 
-:root {
-	/* Light theme - clean paper/white surfaces */
-	--background: #fafafa;
-	--foreground: #0f1729;
-
-	/* Card backgrounds - pure white */
-	--card: #ffffff;
-	--card-foreground: #0f1729;
-
-	--popover: #ffffff;
-	--popover-foreground: #0f1729;
-
-	/* Primary - Electric Green accent */
-	--primary: #00b81f;
-	--primary-foreground: #ffffff;
-
-	/* Secondary - Soft gray */
-	--secondary: #f3f5f7;
-	--secondary-foreground: #0f1729;
-
-	/* Muted - Subtle gray */
-	--muted: #eaedf1;
-	--muted-foreground: #65758b;
-
-	/* Accent - Same as primary for consistency */
-	--accent: #00b81f;
-	--accent-foreground: #ffffff;
-
-	--destructive: #ef4343;
-	--destructive-foreground: #ffffff;
-
-	/* Borders - Subtle light lines */
-	--border: #d7dfea;
-	--input: #d7dfea;
-	--ring: #00b81f;
-
-	--radius: 0.375rem;
-
-	/* Sidebar */
-	--sidebar-background: #fafafa;
-	--sidebar-foreground: #0f1729;
-	--sidebar-primary: #00b81f;
-	--sidebar-primary-foreground: #ffffff;
-	--sidebar-accent: #f3f5f7;
-	--sidebar-accent-foreground: #0f1729;
-	--sidebar-border: #d7dfea;
-	--sidebar-ring: #00b81f;
-}
-
-.dark {
-	/* Dark theme - deep black/graphite */
-	--background: #0a0a0a;
-	--foreground: #fafafa;
-
-	--card: #121212;
-	--card-foreground: #fafafa;
-
-	--popover: #121212;
-	--popover-foreground: #fafafa;
-
-	--primary: #00ff2a;
-	--primary-foreground: #0a0a0a;
-
-	--secondary: #1f1f1f;
-	--secondary-foreground: #fafafa;
-
-	--muted: #262626;
-	--muted-foreground: #999999;
-
-	--accent: #00ff2a;
-	--accent-foreground: #0a0a0a;
-
-	--destructive: #7f1d1d;
-	--destructive-foreground: #fafafa;
-
-	--border: #2e2e2e;
-	--input: #2e2e2e;
-	--ring: #00ff2a;
-
-	--sidebar-background: #0d0d0d;
-	--sidebar-foreground: #fafafa;
-	--sidebar-primary: #00ff2a;
-	--sidebar-primary-foreground: #0a0a0a;
-	--sidebar-accent: #1f1f1f;
-	--sidebar-accent-foreground: #fafafa;
-	--sidebar-border: #2e2e2e;
-	--sidebar-ring: #00ff2a;
-}
-
 @theme inline {
-	--font-sans: Inter, system-ui, sans-serif;
-	--font-heading: Inter, system-ui, sans-serif;
-	--font-mono: "JetBrains Mono", monospace;
-
-	--color-border: var(--border);
-	--color-input: var(--input);
-	--color-ring: var(--ring);
-
 	--color-background: var(--background);
 	--color-foreground: var(--foreground);
+
+	--color-card: var(--card);
+	--color-card-foreground: var(--card-foreground);
+
+	--color-popover: var(--popover);
+	--color-popover-foreground: var(--popover-foreground);
 
 	--color-primary: var(--primary);
 	--color-primary-foreground: var(--primary-foreground);
@@ -119,22 +22,20 @@ Light theme is default; .dark class switches to dark mode.
 	--color-secondary: var(--secondary);
 	--color-secondary-foreground: var(--secondary-foreground);
 
-	--color-destructive: var(--destructive);
-	--color-destructive-foreground: var(--destructive-foreground);
-
 	--color-muted: var(--muted);
 	--color-muted-foreground: var(--muted-foreground);
 
 	--color-accent: var(--accent);
 	--color-accent-foreground: var(--accent-foreground);
 
-	--color-popover: var(--popover);
-	--color-popover-foreground: var(--popover-foreground);
+	--color-destructive: var(--destructive);
+	--color-destructive-foreground: var(--destructive-foreground);
 
-	--color-card: var(--card);
-	--color-card-foreground: var(--card-foreground);
+	--color-border: var(--border);
+	--color-input: var(--input);
+	--color-ring: var(--ring);
 
-	--color-sidebar: var(--sidebar-background);
+	--color-sidebar-background: var(--sidebar-background);
 	--color-sidebar-foreground: var(--sidebar-foreground);
 
 	--color-sidebar-primary: var(--sidebar-foreground);
@@ -146,11 +47,17 @@ Light theme is default; .dark class switches to dark mode.
 	--color-sidebar-border: var(--sidebar-border);
 	--color-sidebar-ring: var(--sidebar-ring);
 
+	--font-sans: Inter, system-ui, sans-serif;
+	--font-heading: Inter, system-ui, sans-serif;
+	--font-mono: "JetBrains Mono", monospace;
+
 	--radius-lg: var(--radius);
 	--radius-md: calc(var(--radius) - 2px);
 	--radius-sm: calc(var(--radius) - 4px);
 
-	--breakpoint-2xl: 87.5rem;
+	/* --------------------------------------- */
+
+	/* --breakpoint-2xl: 87.5rem;
 
 	--animate-accordion-down: accordion-down 0.2s ease-out;
 	--animate-accordion-up: accordion-up 0.2s ease-out;
@@ -212,17 +119,113 @@ Light theme is default; .dark class switches to dark mode.
 		100% {
 			opacity: 1;
 		}
-	}
+	} */
+
+	/* --------------------------------------- */
+}
+
+:root {
+	/* Light theme - clean paper/white surfaces */
+	--background: #fafafa;
+	--foreground: #0f1729;
+
+	/* Card backgrounds - pure white */
+	--card: #ffffff;
+	--card-foreground: #0f1729;
+
+	--popover: #ffffff;
+	--popover-foreground: #0f1729;
+
+	/* Primary - Electric Green accent */
+	--primary: #00b81f;
+	--primary-foreground: #ffffff;
+
+	/* Secondary - Soft gray */
+	--secondary: #f3f5f7;
+	--secondary-foreground: #0f1729;
+
+	/* Muted - Subtle gray */
+	--muted: #eaedf1;
+	--muted-foreground: #65758b;
+
+	/* Accent - Same as primary for consistency */
+	--accent: #00b81f;
+	--accent-foreground: #ffffff;
+
+	--destructive: #ef4343;
+	--destructive-foreground: #ffffff;
+
+	/* Borders - Subtle light lines */
+	--border: #d7dfea;
+	--input: #d7dfea;
+	--ring: #00b81f;
+
+	/* Terminal */
+	--terminal-close: #f05656;
+	--terminal-minimize: #fbbd23;
+	--terminal-expand: #2db944;
+	--shadow-terminal: 0 24px 80px -24px #0f172959;
+
+	--radius: 0.375rem;
+
+	/* Sidebar */
+	--sidebar-background: #fafafa;
+	--sidebar-foreground: #0f1729;
+	--sidebar-primary: #00b81f;
+	--sidebar-primary-foreground: #ffffff;
+	--sidebar-accent: #f3f5f7;
+	--sidebar-accent-foreground: #0f1729;
+	--sidebar-border: #d7dfea;
+	--sidebar-ring: #00b81f;
+}
+
+.dark {
+	/* Dark theme - deep black/graphite */
+	--background: #0a0a0a;
+	--foreground: #fafafa;
+
+	--card: #121212;
+	--card-foreground: #fafafa;
+
+	--popover: #121212;
+	--popover-foreground: #fafafa;
+
+	--primary: #00ff2b;
+	--primary-foreground: #0a0a0a;
+
+	--secondary: #1f1f1f;
+	--secondary-foreground: #fafafa;
+
+	--muted: #262626;
+	--muted-foreground: #999999;
+
+	--accent: #00ff2b;
+	--accent-foreground: #0a0a0a;
+
+	--destructive: #7f1d1d;
+	--destructive-foreground: #fafafa;
+
+	--border: #2e2e2e;
+	--input: #2e2e2e;
+	--ring: #00ff2b;
+
+	--shadow-terminal: 0 24px 80px -24px #000000a6;
+
+	--sidebar-background: #0d0d0d;
+	--sidebar-foreground: #fafafa;
+	--sidebar-primary: #00ff2b;
+	--sidebar-primary-foreground: #0a0a0a;
+	--sidebar-accent: #1f1f1f;
+	--sidebar-accent-foreground: #fafafa;
+	--sidebar-border: #2e2e2e;
+	--sidebar-ring: #00ff2b;
 }
 
 @utility container {
 	width: 100%;
+	max-width: 1040px;
 	margin-inline: auto;
 	padding-inline: 2rem;
-
-	@media (width >= 640px) {
-		max-width: 1040px;
-	}
 }
 
 @layer base {
@@ -263,107 +266,71 @@ Light theme is default; .dark class switches to dark mode.
 	}
 }
 
-@utility glow-primary {
-	box-shadow: 0 0 20px var(--primary) / 0.3;
-}
-
-/* Technical grid background */
-
-@utility bg-grid {
-	background-image:
-		linear-gradient(var(--border) / 0.6 1px, transparent 1px),
-		linear-gradient(90deg, var(--border) / 0.6 1px, transparent 1px);
-	background-size: 50px 50px;
-}
-
-/* Hover lift */
-
-@utility hover-lift {
-	transition: all 300ms ease-out;
-
-	&:hover {
-		transform: translateY(-0.25rem);
-		box-shadow: 0 10px 40px var(--primary) / 0.12;
+@layer utilities {
+	section[id] {
+		scroll-margin-top: 88px;
 	}
-}
 
-/* Animated underline */
+	.glow-primary {
+		box-shadow: 0 0 20px color-mix(in srgb, var(--primary) 30%, transparent);
+	}
 
-@utility link-underline {
-	position: relative;
+	.bg-grid {
+		background-image:
+			linear-gradient(color-mix(in srgb, var(--border) 60%, transparent) 1px, transparent 1px),
+			linear-gradient(
+				90deg,
+				color-mix(in srgb, var(--border) 60%, transparent) 1px,
+				transparent 1px
+			);
+		background-size: 50px 50px;
+	}
 
-	&::after {
+	.hover-lift {
+		@apply transition-all duration-300 ease-out;
+	}
+
+	.hover-lift:hover {
+		@apply -translate-y-1;
+		box-shadow: 0 10px 40px color-mix(in srgb, var(--primary) 12%, transparent);
+	}
+
+	.link-underline {
+		@apply relative;
+	}
+
+	.link-underline::after {
 		content: "";
-		position: absolute;
-		bottom: 0;
-		left: 0;
-		width: 0;
-		height: 1px;
-		background-color: var(--primary);
-		transition: all 300ms;
+		@apply absolute bottom-0 left-0 h-px w-0 bg-primary transition-all duration-300;
 	}
 
-	&:hover::after {
-		width: 100%;
-	}
-}
-
-/* Staggered animation delays */
-
-@utility stagger-1 {
-	animation-delay: 0.1s;
-}
-
-@utility stagger-2 {
-	animation-delay: 0.2s;
-}
-
-@utility stagger-3 {
-	animation-delay: 0.3s;
-}
-
-@utility stagger-4 {
-	animation-delay: 0.4s;
-}
-
-html {
-	scroll-behavior: smooth;
-	scroll-padding-top: 88px;
-}
-
-section[id],
-#terminal {
-	scroll-margin-top: 88px;
-}
-
-/* Blinking cursor */
-.animate-blink {
-	animation: blink 1s step-end infinite;
-}
-
-/* Code-style text */
-.font-mono {
-	font-family: "JetBrains Mono", monospace;
-}
-
-@media (prefers-reduced-motion: reduce) {
-	html {
-		scroll-behavior: auto;
+	.link-underline:hover::after {
+		@apply w-full;
 	}
 
-	.animate-blink {
-		animation: none;
+	.technologies-viewport {
+		overflow: hidden;
+		mask-image: linear-gradient(
+			to right,
+			transparent,
+			var(--foreground) 4%,
+			var(--foreground) 96%,
+			transparent
+		);
 	}
 
-	.animate-fade-in-up {
-		animation: none;
-		opacity: 1;
+	.terminal-window {
+		box-shadow: var(--shadow-terminal);
 	}
-}
 
-/* Container */
+	@media (prefers-reduced-motion: reduce) {
+		.technologies-duplicate {
+			display: none;
+		}
 
-.container {
-	margin-inline: auto;
-	padding-inline: 2rem;
+		.technologies-viewport {
+			overflow-x: auto;
+			mask-image: none;
+		}
+	}
 }

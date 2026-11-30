@@ -16,7 +16,7 @@ export function FeaturedProjects() {
 	return (
 		<>
 			<div className="flex xl:flex-row flex-col gap-5 justify-between">
-				<div className="h-full flex flex-col xl:w-[60%] opacity-0 animate-fade-in-up stagger-2">
+				<div className="h-full flex flex-col xl:w-[60%]">
 					<article
 						className="group p-6 bg-card border border-border rounded-lg transition-all hover:border-primary/50 hover:bg-card/80 cursor-pointer"
 						data-featured-project
@@ -48,12 +48,9 @@ export function FeaturedProjects() {
 				</div>
 
 				<div className="flex md:flex-row flex-col xl:flex-col gap-5 xl:w-[40%]">
-					{featuredProjects.slice(1).map((project, index) => {
+					{featuredProjects.slice(1).map((project) => {
 						return (
-							<div
-								key={project.slug}
-								className={`opacity-0 animate-fade-in-up stagger-${Math.min(index + 2, 4)}`}
-							>
+							<div key={project.slug}>
 								<article
 									className="group p-6 bg-card border border-border rounded-lg transition-all hover:border-primary/50 hover:bg-card/80 cursor-pointer"
 									data-featured-project

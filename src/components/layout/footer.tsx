@@ -1,4 +1,6 @@
 import { LuGithub, LuLinkedin, LuMail } from "react-icons/lu"
+import { useSectionNavigation } from "./section-navigation"
+import { Button } from "../ui/button"
 
 const socialLinks = [
 	{ href: "https://github.com/kamtafw", icon: LuGithub, label: "GitHub" },
@@ -8,6 +10,7 @@ const socialLinks = [
 
 export function Footer() {
 	const currentYear = new Date().getFullYear()
+	const { scrollToSection } = useSectionNavigation()
 
 	return (
 		<footer className="border-t border-border bg-background">
@@ -19,14 +22,13 @@ export function Footer() {
 					</p>
 
 					{/* Footer Links */}
-					<div className="flex items-center gap-6">
-						<a
-							href="/#home"
-							className="font-mono text-sm text-muted-foreground hover:text-primary transition-colors"
-						>
-							Back to top ↑
-						</a>
-					</div>
+					<Button
+						variant="link"
+						onClick={() => scrollToSection("home")}
+						className="h-auto p-0 font-mono text-sm text-muted-foreground"
+					>
+						Back to top ↑
+					</Button>
 
 					{/* Social Links */}
 					<div className="flex items-center gap-4">
@@ -34,9 +36,9 @@ export function Footer() {
 							<a
 								key={link.label}
 								href={link.href}
-								target="_blank"
-								rel="noopener noreferrer"
-								className="text-muted-foreground hover:text-primary transition-colors"
+								target={link.href.startsWith("http") ? "_blank" : undefined}
+								rel={link.href.startsWith("http") ? "noopener noreferrer" : undefined}
+								className="text-muted-foreground transition-colors hover:text-primary "
 								aria-label={link.label}
 							>
 								<link.icon className="h-5 w-5" />

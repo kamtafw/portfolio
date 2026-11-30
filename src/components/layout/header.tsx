@@ -3,44 +3,48 @@ import { Menu, Terminal } from "lucide-react"
 import { Sheet, SheetContent, SheetTrigger, SheetClose, SheetTitle } from "@/components/ui/sheet"
 import { Button } from "@/components/ui/button"
 import { ThemeToggle } from "@/components/theme/theme-toggle"
+import { useSectionNavigation, type SectionId } from "./section-navigation"
 
-const navItems = [
-	{ href: "/#projects", label: "Projects" },
-	{ href: "/#about", label: "About" },
-	{ href: "/#contact", label: "Contact" },
-	{ href: "/#support", label: "Support" },
+const navItems: Array<{ id: SectionId; label: string }> = [
+	{ id: "projects", label: "Projects" },
+	{ id: "work", label: "Work" },
+	{ id: "about", label: "About" },
+	{ id: "contact", label: "Contact" },
 ]
 
 export function Header() {
 	const [isOpen, setIsOpen] = useState(false)
+	const { scrollToSection } = useSectionNavigation()
+
+	const navigate = (id: SectionId) => {
+		setIsOpen(false)
+		scrollToSection(id)
+	}
+
 	return (
 		<header className="fixed inset-x-0 top-0 z-50 border-b border-border bg-background/90 backdrop-blur-md">
 			<div className="container flex h-16 items-center justify-between">
-				<a
-					href="/#home"
+				<button
+					type="button"
+					onClick={() => navigate("home")}
 					className="flex items-center gap-2 font-mono text-sm font-medium text-primary"
 				>
 					<Terminal className="h-4 w-4" />
 					tiva<span className="text-muted-foreground">/ portfolio</span>
-				</a>
+				</button>
+
 				<div className="flex items-center gap-2">
 					<nav aria-label="Main navigation" className="mr-4 hidden items-center gap-6 md:flex">
 						{navItems.map((item) => (
 							<Button
-								key={item.href}
-								asChild
+								key={item.id}
 								variant="link"
+								onClick={() => navigate(item.id)}
 								className="h-auto p-0 font-mono text-xs text-muted-foreground"
 							>
-								<a href={item.href}>{item.label}</a>
+								{item.label}
 							</Button>
 						))}
-						<Button asChild variant="outline" size="sm" className="font-mono text-xs">
-							<a href="/#terminal">
-								<Terminal />
-								Terminal
-							</a>
-						</Button>
 					</nav>
 					<ThemeToggle />
 					<Sheet open={isOpen} onOpenChange={setIsOpen}>
@@ -57,12 +61,14 @@ export function Header() {
 						<SheetContent className="w-72">
 							<SheetTitle className="font-mono text-primary">tiva / portfolio</SheetTitle>
 							<nav aria-label="Mobile navigation" className="mt-8 flex flex-col gap-5">
-								{[...navItems, { href: "/#terminal", label: "Terminal" }].map((item) => (
-									<SheetClose asChild key={item.href}>
-										<Button asChild variant="link" className="justify-start font-mono">
-											<a href={item.href} onClick={() => setIsOpen(false)}>
-												{item.label}
-											</a>
+								{navItems.map((item) => (
+									<SheetClose asChild key={item.id}>
+										<Button
+											variant="link"
+											className="justify-start font-mono"
+											onClick={() => navigate(item.id)}
+										>
+											{item.label}
 										</Button>
 									</SheetClose>
 								))}
