@@ -6,6 +6,7 @@ import { gsap, MOTION_OK, useGSAP } from "@/lib/gsap"
  *
  * Mark the hit area with data-hover and the element that moves with data-card.
  * The hit area never moves, so the pointer can't fall off an edge and flicker.
+ * An optional [data-panel] fades in behind the active item.
  */
 export function useHoverLift(scope: RefObject<HTMLElement | null>, { dimOthers = false } = {}) {
 	const { contextSafe } = useGSAP({ scope })
@@ -15,6 +16,14 @@ export function useHoverLift(scope: RefObject<HTMLElement | null>, { dimOthers =
 
 		scope.current?.querySelectorAll("[data-hover]").forEach((item) => {
 			const isActive = item === active
+			const panel = item.querySelector("[data-panel]")
+			if (panel) {
+				gsap.to(panel, {
+					opacity: isActive ? 1 : 0,
+					duration: reduced ? 0 : 0.3,
+					overwrite: "auto",
+				})
+			}
 			gsap.to(item.querySelectorAll("[data-card]"), {
 				y: isActive && !reduced ? -4 : 0,
 				opacity: dimOthers && active && !isActive ? 0.45 : 1,

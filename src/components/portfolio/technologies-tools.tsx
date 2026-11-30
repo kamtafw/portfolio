@@ -15,19 +15,6 @@ const technologies = [
 	{ name: "gRPC", category: "APIs" },
 	{ name: "Docker", category: "Containers" },
 	{ name: "Docker", category: "Infrastructure" },
-
-	{ name: "TypeScript", category: "Language" },
-	{ name: "React", category: "Frontend" },
-	{ name: "Next.js", category: "Frontend" },
-	{ name: "Node.js", category: "Backend" },
-	{ name: "Go", category: "Backend" },
-	{ name: "PostgreSQL", category: "Database" },
-	{ name: "Redis", category: "Data" },
-	{ name: "Kafka", category: "Events" },
-	{ name: "GraphQL", category: "APIs" },
-	{ name: "gRPC", category: "APIs" },
-	{ name: "Docker", category: "Containers" },
-	{ name: "Docker", category: "Infrastructure" },
 ]
 
 function TechnologyGroup({ duplicate = false }: { duplicate?: boolean }) {
@@ -61,9 +48,9 @@ export function TechnologiesTools() {
 		() => {
 			const media = gsap.matchMedia()
 			media.add(MOTION_OK, () => {
-				// Three identical groups: moving by exactly one group loops seamlessly
+				// Two identical groups: moving by exactly one group loops seamlessly
 				const tween = gsap.to(".technologies-track", {
-					xPercent: -100 / 3,
+					xPercent: -50,
 					duration: 35,
 					ease: "none",
 					repeat: -1,
@@ -93,22 +80,21 @@ export function TechnologiesTools() {
 	}
 
 	return (
-		<div ref={container} className="overflow-hidden border-y bg-secondary/40 py-6">
+		<div ref={container} className="border-t border-border py-8">
 			<div className="container">
-				<p className="max-w-xl font-mono text-xs leading-relaxed text-primary mb-3">
+				<p className="mb-3 max-w-xl font-mono text-xs leading-relaxed text-primary">
 					{"/* From idea to product */"}
 				</p>
-			</div>
-			<div
-				className="technologies-viewport relative"
-				aria-label="Technologies and tools"
-				onPointerEnter={() => setSpeed(0)}
-				onPointerLeave={() => setSpeed(1)}
-			>
-				<div className="technologies-track flex w-max">
-					<TechnologyGroup />
-					<TechnologyGroup duplicate />
-					<TechnologyGroup duplicate />
+				<div
+					className="technologies-viewport relative"
+					aria-label="Technologies and tools"
+					onPointerEnter={() => setSpeed(0)}
+					onPointerLeave={() => setSpeed(1)}
+				>
+					<div className="technologies-track flex w-max">
+						<TechnologyGroup />
+						<TechnologyGroup duplicate />
+					</div>
 				</div>
 			</div>
 		</div>
