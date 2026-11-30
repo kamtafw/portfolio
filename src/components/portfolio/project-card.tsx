@@ -4,7 +4,7 @@ import { ArrowRight } from "lucide-react"
 
 interface ProjectCardProps {
 	name: string
-	description: string
+	description: string[]
 	stack: string[]
 	impact: string
 	slug: string

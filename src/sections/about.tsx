@@ -1,7 +1,6 @@
-import { CodeDivider } from "@/components/portfolio/code-divider"
 import { TechTag } from "@/components/portfolio/tech-tag"
 import { Button } from "@/components/ui/button"
-import { Download, BookOpen, Gamepad2, Map, Music, Dumbbell } from "lucide-react"
+import { Download, BookOpen } from "lucide-react"
 
 const skills = [
 	"Systems Architecture",
@@ -31,29 +30,6 @@ const readingList = [
 	{ title: "Building Micro-Frontends", author: "Michael Geers" },
 ]
 
-const hobbies = [
-	{
-		label: "Hiking & maps",
-		icon: Map,
-		description: "I collect trail maps and plan multi-day hikes.",
-	},
-	{
-		label: "Strategy games",
-		icon: Gamepad2,
-		description: "Chess, RTS, and anything with a steep learning curve.",
-	},
-	{
-		label: "Strength training",
-		icon: Dumbbell,
-		description: "A non-negotiable part of my weekly routine.",
-	},
-	{
-		label: "Music production",
-		icon: Music,
-		description: "Experimenting with synthesizers and lo-fi beats.",
-	},
-]
-
 export default function About() {
 	return (
 		<section id="about" className="py-16">
@@ -72,66 +48,37 @@ export default function About() {
 					<div className="lg:col-span-2 space-y-6">
 						<div className="opacity-0 animate-fade-in-up stagger-1">
 							<p className="text-lg text-foreground leading-relaxed">
-								I'm <span className="text-primary font-medium">Tiva Salvation Kamtafw</span>, a
-								fullstack software developer and systems design engineer. I build digital products
-								that need to be fast, reliable, and easy to reason about — from the database schema
-								and API contracts up to the user interface.
+								Hello! I'm <span className="text-primary font-medium">Tiva</span>, the bridge to
+								take it from 0 to 1. I'm a software engineer with a knack for building digital
+								products from carefully crafted architectures that separate a good product from an
+								exceptional one. I thrive at the intersection of product engineering and systems
+								thinking.
 							</p>
 						</div>
 
 						<div className="opacity-0 animate-fade-in-up stagger-2">
 							<p className="text-muted-foreground leading-relaxed">
-								My work sits at the intersection of product engineering and systems thinking. I
-								enjoy the frontend craft of component architecture and interaction design just as
-								much as the backend work of modeling domains, designing resilient services, and
-								optimizing for throughput and correctness under load.
+								Previously, I was a mobile and frontend engineer at AppsCombo Ltd. I worked to bring
+								alive core features like the AppsCombo Messenger and AppsCombo Events—real-time
+								video broadcasting and live audience interaction. I partnered closely with the
+								designers and backend team to ensure reliability is built into everything we ship.
+								My experience in this role shaped me into a more well-rounded professional able to
+								meet challenging demands and make pragmatic product decisions.
 							</p>
 						</div>
 
-						<div className="opacity-0 animate-fade-in-up stagger-3">
+						<div className="opacity-0 animate-fade-in-up stagger-4">
 							<p className="text-muted-foreground leading-relaxed">
-								Over the years I've shipped products in e-commerce, fintech, logistics, and
-								developer tools. I care about observability, maintainability, and writing code that
-								the next engineer can understand and extend without heroic effort.
+								My deep understanding of both development and design principles enables me to lead
+								and contribute to projects with a balanced and comprehensive approach.
 							</p>
 						</div>
 
 						<div className="opacity-0 animate-fade-in-up stagger-4">
-							<CodeDivider label="Philosophy" />
-						</div>
-
-						<div className="space-y-4 font-mono text-sm opacity-0 animate-fade-in-up stagger-4">
-							<p className="text-muted-foreground transition-colors hover:text-foreground">
-								<span className="text-primary">{"//"}</span> Design systems before optimizing them
+							<p className="text-muted-foreground leading-relaxed">
+								Outside of work you can find me taking long walks in nature, spending quality time
+								with friends and family, watching a game, or taking up a new challenge.
 							</p>
-							<p className="text-muted-foreground transition-colors hover:text-foreground">
-								<span className="text-primary">{"//"}</span> Measure impact, not just output
-							</p>
-							<p className="text-muted-foreground transition-colors hover:text-foreground">
-								<span className="text-primary">{"//"}</span> Simple code survives complexity
-							</p>
-							<p className="text-muted-foreground transition-colors hover:text-foreground">
-								<span className="text-primary">{"//"}</span> Document the why, not just the how
-							</p>
-						</div>
-
-						<div className="opacity-0 animate-fade-in-up stagger-4">
-							<CodeDivider label="Beyond the Code" />
-						</div>
-
-						<div className="grid gap-4 sm:grid-cols-2 opacity-0 animate-fade-in-up stagger-4">
-							{hobbies.map((hobby) => (
-								<div
-									key={hobby.label}
-									className="p-4 bg-card border border-border rounded-lg hover:border-primary/50 transition-colors"
-								>
-									<div className="flex items-center gap-3 mb-2">
-										<hobby.icon className="h-5 w-5 text-primary" />
-										<h3 className="font-mono text-sm text-foreground">{hobby.label}</h3>
-									</div>
-									<p className="text-sm text-muted-foreground">{hobby.description}</p>
-								</div>
-							))}
 						</div>
 					</div>
 

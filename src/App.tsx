@@ -5,7 +5,6 @@ import Projects from "./sections/projects"
 import Work from "./sections/work"
 import About from "./sections/about"
 import Contact from "./sections/contact"
-import Skills from "./sections/skills"
 
 const App = () => {
 	return (
@@ -13,7 +12,6 @@ const App = () => {
 			<Layout>
 				<Home />
 				<Projects />
-				<Skills />
 				<Work />
 				<About />
 				<Contact />
