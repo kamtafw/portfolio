@@ -3,7 +3,7 @@ import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Textarea } from "@/components/ui/textarea"
 import { Label } from "@/components/ui/label"
-import { Send, Download } from "lucide-react"
+import { Send } from "lucide-react"
 import { LuGithub, LuLinkedin, LuMail } from "react-icons/lu"
 import { SectionHeader } from "@/components/portfolio/section-header"
 import { useSectionNavigation } from "@/components/layout/section-navigation"
@@ -13,22 +13,22 @@ import { useRef } from "react"
 
 const socialLinks = [
 	{
-		href: "https://github.com/tivakamtafw",
+		href: "https://github.com/kamtafw",
 		icon: LuGithub,
 		label: "GitHub",
-		handle: "@tivakamtafw",
+		handle: "@kamtafw",
 	},
 	{
-		href: "https://linkedin.com/in/tivakamtafw",
+		href: "https://linkedin.com/in/salvation-tiva",
 		icon: LuLinkedin,
 		label: "LinkedIn",
-		handle: "/in/tivakamtafw",
+		handle: "/in/salvation-tiva",
 	},
 	{
-		href: "mailto:hello@tivakamtafw.dev",
+		href: "mailto:tivasalvation@gmail.com",
 		icon: LuMail,
 		label: "Email",
-		handle: "hello@tivakamtafw.dev",
+		handle: "tivasalvation@gmail.com",
 	},
 ]
 
@@ -45,12 +45,11 @@ export default function Contact() {
 			className="border-t border-border py-16"
 		>
 			<div ref={container} className="container">
-				<SectionHeader title="Let's build something together." sub="04 / start a conversation" />
+				<SectionHeader title="Get in touch" sub="04 / connect with me" />
 
 				<div className="max-w-2xl mb-4">
 					<p className="text-muted-foreground leading-relaxed">
-						Have a project, role, or idea in mind? I'm always open to interesting conversations
-						about fullstack engineering, systems design, and product work.
+						Feel free to email me with your questions, project ideas or just to say hello!
 					</p>
 				</div>
 
@@ -135,20 +134,6 @@ export default function Contact() {
 									</div>
 								</div>
 							))}
-						</div>
-
-						{/* Resume Download */}
-						<div data-reveal className="mt-6 p-4 bg-card border border-border rounded-lg">
-							<p className="font-mono text-xs text-muted-foreground mb-3">
-								<span className="text-primary">/*</span> Resume{" "}
-								<span className="text-primary">*/</span>
-							</p>
-							<Button asChild variant="outline" className="w-full font-mono">
-								<a href="/resume.pdf" download>
-									Download Resume
-									<Download className="ml-2 h-4 w-4" />
-								</a>
-							</Button>
 						</div>
 					</div>
 				</div>

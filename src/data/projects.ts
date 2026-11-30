@@ -3,9 +3,7 @@ export interface Project {
 	slug: string
 	description: string[]
 	stack: string[]
-	impact: string
-	challenges: string[]
-	features: string[]
+	impact?: string
 	status?: "In progress"
 }
 
@@ -19,18 +17,8 @@ export const projects: readonly Project[] = [
 			"My engineering approach emphasize clearly defined system boundaries and contracts between the application and its external dependencies, including Duffel, its flight inventory provider, and the payment service. This will help manage complex booking data and handle integration failures and unexpected quirks gracefully.",
 			"Anticipate the final product. I'm working to create a reliable and fault-tolerant flight-booking experience.",
 		],
-		stack: ["TypeScript", "Kafka", "Kubernetes", "PostgreSQL", "OpenTelemetry"],
+		stack: ["JavaScript", "TypeScript", "React Native", "Duffel", "Appwrite"],
 		impact: "Current focus: outbox patterns, sagas, and observability at scale",
-		challenges: [
-			"Reliable event delivery across service boundaries",
-			"Recovering partially completed logistics workflows",
-			"Tracing an order across asynchronous services",
-		],
-		features: [
-			"Transactional outbox pattern",
-			"Saga-based workflow coordination",
-			"Distributed tracing and service health monitoring",
-		],
 	},
 	{
 		name: "Vantage",
@@ -38,104 +26,15 @@ export const projects: readonly Project[] = [
 		description: [
 			"An offline-first Field Inspector platform I designed and built for users operating in low-connectivity environments. The full-stack architecture supports uninterrupted inspection workflows through local data persistence, background synchronization, and conflict resolution. All to say, it ensures data integrity even under unreliable network conditions.",
 		],
-		stack: ["React", "TypeScript", "Node.js", "PostgreSQL", "Redis", "AWS"],
-		impact: "99.99% uptime, 45% faster order fulfillment",
-		challenges: [
-			"Preventing oversold inventory during flash-sale traffic spikes",
-			"Maintaining data consistency across warehouse services with eventual dependencies",
-			"Optimizing query performance on millions of inventory movement records",
-			"Designing resilient retry and dead-letter handling for fulfillment events",
-		],
-		features: [
-			"Real-time inventory reservation with optimistic locking",
-			"Multi-warehouse fulfillment orchestration engine",
-			"Event-driven order lifecycle with idempotent workers",
-			"Admin dashboard with live stock alerts and audit trails",
-		],
+		stack: ["React Native", "TypeScript", "Python", "PostgreSQL"],
 	},
 	{
 		name: "ILERA",
 		slug: "ilera",
 		description: [
-			"A WebSocket-powered code review tool enabling teams to discuss, annotate, and resolve code changes together in real time.",
+			"Livestock health coordination app",
 		],
 		stack: ["Next.js", "TypeScript", "WebSockets", "PostgreSQL", "Redis", "Prisma"],
-		impact: "60% faster review cycles, improved team collaboration",
-		challenges: [
-			"Synchronizing comment threads across multiple connected clients without conflicts",
-			"Rendering large diffs performantly in the browser",
-			"Handling reconnections and missed events gracefully",
-			"Keeping review state consistent with upstream repository changes",
-		],
-		features: [
-			"Live cursor and comment presence",
-			"Inline diff annotations and threaded discussions",
-			"Git provider webhooks for automatic PR sync",
-			"Review assignment, approvals, and merge readiness checks",
-		],
-	},
-	{
-		name: "Fintech API Gateway & Service Mesh",
-		slug: "fintech-api-gateway",
-		description: [
-			"API gateway and service mesh for a fintech platform, handling authentication, rate limiting, observability, and resilient inter-service communication.",
-		],
-		stack: ["Go", "Kubernetes", "gRPC", "Kafka", "PostgreSQL", "Prometheus"],
-		impact: "40% latency reduction, 10x throughput improvement",
-		challenges: [
-			"Enforcing strict authentication and audit requirements without hurting latency",
-			"Implementing circuit breakers and retries across 20+ interdependent services",
-			"Collecting and correlating distributed traces across the mesh",
-			"Rolling out changes without downtime in a regulated environment",
-		],
-		features: [
-			"Centralized OAuth2/JWT authentication and request routing",
-			"Rate limiting and per-tenant quota enforcement",
-			"mTLS, circuit breakers, and automated retries between services",
-			"Distributed tracing and real-time latency dashboards",
-		],
-	},
-	{
-		name: "Internal Design System & Component Library",
-		slug: "internal-design-system",
-		description: [
-			"Company-wide design system with accessible components, design tokens, and living documentation used across multiple product teams.",
-		],
-		stack: ["React", "TypeScript", "Storybook", "Tailwind CSS", "Figma API"],
-		impact: "50% reduction in UI development time",
-		challenges: [
-			"Balancing flexibility with consistency across diverse product needs",
-			"Meeting WCAG 2.1 AA accessibility standards for every component",
-			"Maintaining backward compatibility during major releases",
-			"Keeping design tokens synchronized between Figma and code",
-		],
-		features: [
-			"60+ accessible, theme-ready React components",
-			"Design tokens synced from Figma via API",
-			"Automated visual regression testing with Chromatic",
-			"Comprehensive Storybook documentation and usage examples",
-		],
-	},
-	{
-		name: "AI Documentation Assistant",
-		slug: "ai-documentation-assistant",
-		description: [
-			"LLM-based tool that indexes codebases, generates contextual documentation, answers developer questions, and suggests code improvements.",
-		],
-		stack: ["Python", "FastAPI", "React", "OpenAI API", "PostgreSQL", "pgvector"],
-		impact: "70% reduction in documentation overhead",
-		challenges: [
-			"Chunking and embedding large codebases while preserving context",
-			"Reducing hallucinations by grounding LLM answers in retrieved code",
-			"Keeping the vector index synchronized with fast-moving repositories",
-			"Building a chat UX that feels fast and trustworthy for developers",
-		],
-		features: [
-			"Vector search over codebases using pgvector",
-			"Retrieval-augmented generation for accurate Q&A",
-			"Auto-generated doc drafts and improvement suggestions",
-			"Slack integration for team-wide documentation queries",
-		],
 	},
 ]
 

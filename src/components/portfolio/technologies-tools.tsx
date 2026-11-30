@@ -2,19 +2,29 @@ import { Braces } from "lucide-react"
 import { useRef } from "react"
 import { gsap, MOTION_OK, ScrollTrigger, useGSAP } from "@/lib/gsap"
 
+import { TbBrandTypescript, TbBrandNextjs } from "react-icons/tb"
+import { DiRedis } from "react-icons/di"
+import { BiLogoPostgresql, BiLogoDjango } from "react-icons/bi"
+import { FaReact, FaPython, FaNodeJs } from "react-icons/fa"
+
 const technologies = [
-	{ name: "TypeScript", category: "Language" },
-	{ name: "React", category: "Frontend" },
-	{ name: "Next.js", category: "Frontend" },
-	{ name: "Node.js", category: "Backend" },
-	{ name: "Go", category: "Backend" },
-	{ name: "PostgreSQL", category: "Database" },
-	{ name: "Redis", category: "Data" },
-	{ name: "Kafka", category: "Events" },
-	{ name: "GraphQL", category: "APIs" },
-	{ name: "gRPC", category: "APIs" },
-	{ name: "Docker", category: "Containers" },
-	{ name: "Docker", category: "Infrastructure" },
+	{ name: "TypeScript", icon: TbBrandTypescript },
+	{ name: "React", icon: FaReact },
+	{ name: "Next.js", icon: TbBrandNextjs },
+	{ name: "Node.js", icon: FaNodeJs },
+	{ name: "PostgreSQL", icon: BiLogoPostgresql },
+	{ name: "Django", icon: BiLogoDjango },
+	{ name: "Redis", icon: DiRedis },
+	{ name: "Python", icon: FaPython },
+
+	{ name: "TypeScript", icon: TbBrandTypescript },
+	{ name: "React", icon: FaReact },
+	{ name: "Next.js", icon: TbBrandNextjs },
+	{ name: "Node.js", icon: FaNodeJs },
+	{ name: "PostgreSQL", icon: BiLogoPostgresql },
+	{ name: "Django", icon: BiLogoDjango },
+	{ name: "Redis", icon: DiRedis },
+	{ name: "Python", icon: FaPython },
 ]
 
 function TechnologyGroup({ duplicate = false }: { duplicate?: boolean }) {
@@ -23,13 +33,17 @@ function TechnologyGroup({ duplicate = false }: { duplicate?: boolean }) {
 			className={`technologies-group flex shrink-0 gap-2 pr-3 ${duplicate ? "technologies-duplicate" : ""}`}
 			aria-hidden={duplicate || undefined}
 		>
-			{technologies.map((technology) => (
+			{technologies.map((technology, index) => (
 				<div
-					key={`${technology.name}-${technology.category}`}
-					className="flex w-32 items-center gap-2 rounded-xl border border-border bg-card px-4 py-3"
+					key={`${technology.name}-${index}`}
+					className="flex w-fit items-center gap-2 rounded-full border border-border bg-card px-4 py-3"
 				>
 					<span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-md bg-secondary">
-						<Braces className="h-4 w-4 text-primary" aria-hidden="true" />
+						{technology.icon ? (
+							<technology.icon className="h-4 w-4 text-primary" aria-hidden="true" />
+						) : (
+							<Braces className="h-4 w-4 text-primary" aria-hidden="true" />
+						)}
 					</span>
 					<span className="min-w-0 block truncate font-mono text-xs text-foreground">
 						{technology.name}
