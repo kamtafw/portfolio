@@ -5,6 +5,11 @@ import { Textarea } from "@/components/ui/textarea"
 import { Label } from "@/components/ui/label"
 import { Send, Download } from "lucide-react"
 import { LuGithub, LuLinkedin, LuMail } from "react-icons/lu"
+import { SectionHeader } from "@/components/portfolio/section-header"
+import { useSectionNavigation } from "@/components/layout/section-navigation"
+import { useHoverLift } from "@/hooks/use-hover-lift"
+import { useReveal } from "@/hooks/use-reveal"
+import { useRef } from "react"
 
 const socialLinks = [
 	{
@@ -28,15 +33,21 @@ const socialLinks = [
 ]
 
 export default function Contact() {
+	const { registerSection } = useSectionNavigation()
+	const container = useReveal<HTMLDivElement>()
+	const links = useRef<HTMLDivElement>(null)
+	const { itemProps } = useHoverLift(links)
+
 	return (
-		<section id="contact" className="border-t border-border py-16">
-			<div className="container">
-				{/* Page Header */}
-				<div className="max-w-2xl mb-12">
-					<p className="mb-3 font-mono text-xs text-primary">03 / start a conversation</p>
-					<h2 className="text-2xl sm:text-3xl font-bold text-foreground mb-4">
-						Let's build something together.
-					</h2>
+		<section
+			id="contact"
+			ref={(node) => registerSection("contact", node)}
+			className="border-t border-border py-16"
+		>
+			<div ref={container} className="container">
+				<SectionHeader title="Let's build something together." sub="04 / start a conversation" />
+
+				<div className="max-w-2xl mb-4">
 					<p className="text-muted-foreground leading-relaxed">
 						Have a project, role, or idea in mind? I'm always open to interesting conversations
 						about fullstack engineering, systems design, and product work.
@@ -48,8 +59,8 @@ export default function Contact() {
 					<div>
 						<CodeDivider label="Send a Message" />
 
-						<form onSubmit={() => {}} className="space-y-6">
-							<div className="space-y-2">
+						<form data-stagger onSubmit={() => {}} className="space-y-6">
+							<div data-stagger-item className="space-y-2">
 								<Label htmlFor="name" className="font-mono text-sm">
 									<span className="text-primary">//</span> Name
 								</Label>
@@ -61,7 +72,7 @@ export default function Contact() {
 								/>
 							</div>
 
-							<div className="space-y-2">
+							<div data-stagger-item className="space-y-2">
 								<Label htmlFor="email" className="font-mono text-sm">
 									<span className="text-primary">//</span> Email
 								</Label>
@@ -74,7 +85,7 @@ export default function Contact() {
 								/>
 							</div>
 
-							<div className="space-y-2">
+							<div data-stagger-item className="space-y-2">
 								<Label htmlFor="message" className="font-mono text-sm">
 									<span className="text-primary">//</span> Message
 								</Label>
@@ -87,12 +98,12 @@ export default function Contact() {
 								/>
 							</div>
 
-							<Button type="submit" className="font-mono">
-								<>
+							<div data-stagger-item>
+								<Button type="submit" className="font-mono">
 									Send Message
 									<Send className="ml-2 h-4 w-4" />
-								</>
-							</Button>
+								</Button>
+							</div>
 						</form>
 					</div>
 
@@ -100,30 +111,34 @@ export default function Contact() {
 					<div>
 						<CodeDivider label="Connect" />
 
-						<div className="space-y-6">
+						<div ref={links} data-stagger className="space-y-6">
 							{socialLinks.map((link) => (
-								<a
-									key={link.label}
-									href={link.href}
-									target="_blank"
-									rel="noopener noreferrer"
-									className="flex items-center gap-4 p-4 bg-card border border-border rounded-lg hover:border-primary/50 transition-colors group"
-								>
-									<div className="flex items-center justify-center w-12 h-12 bg-secondary rounded-lg group-hover:bg-primary/10 transition-colors">
-										<link.icon className="h-5 w-5 text-muted-foreground group-hover:text-primary transition-colors" />
+								<div key={link.label} data-stagger-item>
+									<div {...itemProps}>
+										<a
+											data-card
+											href={link.href}
+											target="_blank"
+											rel="noopener noreferrer"
+											className="flex items-center gap-4 p-4 bg-card border border-border rounded-lg hover:border-primary/50 transition-colors group"
+										>
+											<div className="flex items-center justify-center w-12 h-12 bg-secondary rounded-lg group-hover:bg-primary/10 transition-colors">
+												<link.icon className="h-5 w-5 text-muted-foreground group-hover:text-primary transition-colors" />
+											</div>
+											<div>
+												<p className="font-mono text-sm text-foreground group-hover:text-primary transition-colors">
+													{link.label}
+												</p>
+												<p className="font-mono text-xs text-muted-foreground">{link.handle}</p>
+											</div>
+										</a>
 									</div>
-									<div>
-										<p className="font-mono text-sm text-foreground group-hover:text-primary transition-colors">
-											{link.label}
-										</p>
-										<p className="font-mono text-xs text-muted-foreground">{link.handle}</p>
-									</div>
-								</a>
+								</div>
 							))}
 						</div>
 
 						{/* Resume Download */}
-						<div className="mt-6 p-4 bg-card border border-border rounded-lg">
+						<div data-reveal className="mt-6 p-4 bg-card border border-border rounded-lg">
 							<p className="font-mono text-xs text-muted-foreground mb-3">
 								<span className="text-primary">/*</span> Resume{" "}
 								<span className="text-primary">*/</span>

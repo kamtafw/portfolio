@@ -1,6 +1,8 @@
 import { useSectionNavigation } from "@/components/layout/section-navigation"
+import { SectionHeader } from "@/components/portfolio/section-header"
 import { TechTag } from "@/components/portfolio/tech-tag"
 import { Button } from "@/components/ui/button"
+import { useReveal } from "@/hooks/use-reveal"
 import { Download } from "lucide-react"
 
 const skills = [
@@ -28,25 +30,28 @@ const stack = [
 export default function About() {
 	const { registerSection } = useSectionNavigation()
 
+	const container = useReveal<HTMLDivElement>()
+
 	return (
-		<section id="about" ref={(node) => registerSection("about", node)} className="py-16">
-			<div className="container">
-				<div className="mb-12 max-w-3xl" data-reveal>
-					<p className="mb-3 font-mono text-xs text-primary">03 / the person behind the product</p>
-					<h2 className="mb-4 text-2xl font-bold text-foreground sm:text-3xl">About me</h2>
-				</div>
+		<section
+			id="about"
+			ref={(node) => registerSection("about", node)}
+			className="border-t border-border py-16"
+		>
+			<div ref={container} className="container">
+				<SectionHeader title="About me" sub="03 / the person behind the product" />
 
 				<div className="grid gap-16 lg:grid-cols-3">
 					{/* Main Content */}
-					<div className="space-y-6 lg:col-span-2" data-reveal>
-						<p className="text-lg text-foreground leading-relaxed">
+					<div data-stagger className="space-y-6 lg:col-span-2">
+						<p data-stagger-item className="text-lg text-foreground leading-relaxed">
 							Hello! I'm <span className="text-primary font-medium">Tiva</span>, the bridge to take
 							it from 0 to 1. I'm a software engineer with a knack for building digital products
 							from carefully crafted architectures that separate a good product from an exceptional
 							one. I thrive at the intersection of product engineering and systems thinking.
 						</p>
 
-						<p className="text-muted-foreground leading-relaxed">
+						<p data-stagger-item className="text-muted-foreground leading-relaxed">
 							Previously, I was a mobile and frontend engineer at AppsCombo Ltd. I worked to bring
 							alive core features like the AppsCombo Messenger and AppsCombo Events—real-time video
 							broadcasting and live audience interaction. I partnered closely with the designers and
@@ -55,18 +60,18 @@ export default function About() {
 							demands and make pragmatic product decisions.
 						</p>
 
-						<p className="text-muted-foreground leading-relaxed">
+						<p data-stagger-item className="text-muted-foreground leading-relaxed">
 							My deep understanding of both development and design principles enables me to lead and
 							contribute to projects with a balanced and comprehensive approach.
 						</p>
 
-						<p className="text-muted-foreground leading-relaxed">
+						<p data-stagger-item className="text-muted-foreground leading-relaxed">
 							Outside of work you can find me taking long walks in nature, spending quality time
 							with friends and family, watching a game, or taking up a new challenge.
 						</p>
 					</div>
 
-					<Button onClick={() => {}} className="w-[50%] font-mono">
+					<Button data-reveal onClick={() => {}} className="w-[50%] font-mono">
 						View Resume
 						<Download />
 					</Button>

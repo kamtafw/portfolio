@@ -9,7 +9,7 @@ export interface Project {
 	status?: "In progress"
 }
 
-export const projects: Project[] = [
+export const projects: readonly Project[] = [
 	{
 		name: "Book Flight",
 		slug: "book-flight",
@@ -138,9 +138,5 @@ export const projects: Project[] = [
 		],
 	},
 ]
-
-export const projectsBySlug: Record<string, Project> = Object.fromEntries(
-	projects.map((p) => [p.slug, p]),
-)
 
 export const featuredProjects = projects.slice(0, 3)

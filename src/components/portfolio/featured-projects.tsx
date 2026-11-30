@@ -1,5 +1,6 @@
-import { useState } from "react"
+import { useRef, useState } from "react"
 import { ArrowRight } from "lucide-react"
+
 import {
 	Dialog,
 	DialogContent,
@@ -8,64 +9,76 @@ import {
 	DialogTitle,
 } from "@/components/ui/dialog"
 import { featuredProjects, type Project } from "@/data/projects"
+import { useHoverLift } from "@/hooks/use-hover-lift"
 
 const currentProject = featuredProjects[0]
 
 export function FeaturedProjects() {
 	const [selected, setSelected] = useState<Project | null>(null)
+	const grid = useRef<HTMLDivElement>(null)
+	const { itemProps } = useHoverLift(grid)
+
 	return (
 		<>
-			<div className="flex xl:flex-row flex-col gap-5 justify-between">
+			<div ref={grid} className="flex xl:flex-row flex-col gap-5 justify-between">
 				<div className="h-full flex flex-col xl:w-[60%]">
-					<article
-						className="group p-6 bg-card border border-border rounded-lg transition-all hover:border-primary/50 hover:bg-card/80 cursor-pointer"
-						data-featured-project
-					>
-						<div className="flex items-center justify-between mb-2">
-							<h3 className="font-mono text-lg font-medium text-foreground group-hover:text-primary transition-colors">
-								{currentProject.name}
-							</h3>
-							<ArrowRight className="h-4 w-4 text-muted-foreground group-hover:text-primary group-hover:translate-x-1 transition-all" />
-						</div>
+					<div {...itemProps}>
+						<article
+							data-card
+							className="group p-6 bg-card border border-border rounded-lg transition-colors hover:border-primary/50 hover:bg-card/80 cursor-pointer"
+							data-featured-project
+						>
+							<div className="flex items-center justify-between mb-2">
+								<h3 className="font-mono text-lg font-medium text-foreground group-hover:text-primary transition-colors">
+									{currentProject.name}
+								</h3>
+								<ArrowRight className="h-4 w-4 text-muted-foreground group-hover:text-primary group-hover:translate-x-1 transition-all" />
+							</div>
 
-						{currentProject.status && (
-							<span className="inline-flex items-center mb-4 gap-1.5 font-mono text-xs text-primary">
-								<span className="h-1.5 w-1.5 rounded-full bg-primary" />
-								{currentProject.status}
-							</span>
-						)}
+							{currentProject.status && (
+								<span className="inline-flex items-center mb-4 gap-1.5 font-mono text-xs text-primary">
+									<span className="h-1.5 w-1.5 rounded-full bg-primary" />
+									{currentProject.status}
+								</span>
+							)}
 
-						{currentProject.description.map((text) => (
-							<p className="text-sm leading-relaxed text-muted-foreground mb-4">{text}</p>
-						))}
+							{currentProject.description.map((text) => (
+								<p key={text} className="text-sm leading-relaxed text-muted-foreground mb-4">
+									{text}
+								</p>
+							))}
 
-						<div className="pt-4 border-t border-border">
-							<span className="font-mono text-xs text-primary">
-								<span className="text-muted-foreground">{"//"}</span> {currentProject.impact}
-							</span>
-						</div>
-					</article>
+							<div className="pt-4 border-t border-border">
+								<span className="font-mono text-xs text-primary">
+									<span className="text-muted-foreground">{"//"}</span> {currentProject.impact}
+								</span>
+							</div>
+						</article>
+					</div>
 				</div>
 
 				<div className="flex md:flex-row flex-col xl:flex-col gap-5 xl:w-[40%]">
 					{featuredProjects.slice(1).map((project) => {
 						return (
-							<div key={project.slug}>
-								<article
-									className="group p-6 bg-card border border-border rounded-lg transition-all hover:border-primary/50 hover:bg-card/80 cursor-pointer"
-									data-featured-project
-								>
-									<div className="flex items-center justify-between mb-2">
-										<h3 className="font-mono text-lg font-medium text-foreground group-hover:text-primary transition-colors">
-											{project.name}
-										</h3>
-										<ArrowRight className="h-4 w-4 text-muted-foreground group-hover:text-primary group-hover:translate-x-1 transition-all" />
-									</div>
+							<div key={project.slug} data-stagger-item>
+								<div {...itemProps}>
+									<article
+										data-card
+										className="group p-6 bg-card border border-border rounded-lg transition-colors hover:border-primary/50 hover:bg-card/80 cursor-pointer"
+										data-featured-project
+									>
+										<div className="flex items-center justify-between mb-2">
+											<h3 className="font-mono text-lg font-medium text-foreground group-hover:text-primary transition-colors">
+												{project.name}
+											</h3>
+											<ArrowRight className="h-4 w-4 text-muted-foreground group-hover:text-primary group-hover:translate-x-1 transition-all" />
+										</div>
 
-									<p className="text-sm leading-relaxed text-muted-foreground">
-										{project.description}
-									</p>
-								</article>
+										<p className="text-sm leading-relaxed text-muted-foreground">
+											{project.description}
+										</p>
+									</article>
+								</div>
 							</div>
 						)
 					})}

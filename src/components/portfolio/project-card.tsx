@@ -23,7 +23,7 @@ export function ProjectCard({
 		<a href={`#/work/${slug}`}>
 			<article
 				className={cn(
-					"group p-6 bg-card border border-border rounded-lg transition-all hover:border-primary/50 hover:bg-card/80 cursor-pointer",
+					"group p-6 bg-card border border-border rounded-lg transition-colors hover:border-primary/50 hover:bg-card/80 cursor-pointer",
 					className,
 				)}
 			>

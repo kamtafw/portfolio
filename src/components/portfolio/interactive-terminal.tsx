@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react"
+import { useCallback, useEffect, useRef, useState } from "react"
 import { useTheme } from "next-themes"
 import { Terminal, Trash2, ArrowUpRight } from "lucide-react"
 import { Button } from "@/components/ui/button"
@@ -8,7 +8,7 @@ import {
 	useSectionNavigation,
 	type SectionId,
 } from "@/components/layout/section-navigation"
-import gsap from "gsap"
+import { gsap, MOTION_OK, useGSAP } from "@/lib/gsap"
 
 const OPEN_TERMINAL_EVENT = "portfolio:open-terminal"
 
@@ -25,21 +25,26 @@ export function InteractiveTerminal() {
 	const { resolvedTheme, setTheme } = useTheme()
 	const { scrollToSection } = useSectionNavigation()
 
+	const wasExpanded = useRef(expanded)
+	const { contextSafe } = useGSAP()
+
 	const closeTerminal = useCallback(() => {
-		if (!panel.current || window.matchMedia("prefers-reduced-motion:reduce").matches) {
-			setIsOpen(false)
-			return
-		}
-		gsap.killTweensOf(panel.current)
-		gsap.to(panel.current, {
-			autoAlpha: 0,
-			y: 16,
-			scale: 0.98,
-			duration: 0.18,
-			ease: "power2.in",
-			onComplete: () => setIsOpen(false),
-		})
-	}, [])
+		contextSafe(() => {
+			if (!panel.current || !window.matchMedia(MOTION_OK).matches) {
+				setIsOpen(false)
+				return
+			}
+			gsap.to(panel.current, {
+				autoAlpha: 0,
+				y: 16,
+				scale: 0.98,
+				duration: 0.18,
+				ease: "power2.in",
+				overwrite: true,
+				onComplete: () => setIsOpen(false),
+			})
+		})()
+	}, [contextSafe])
 
 	useEffect(() => {
 		const handleOpen = () => setIsOpen(true)
@@ -47,15 +52,33 @@ export function InteractiveTerminal() {
 		return () => window.removeEventListener(OPEN_TERMINAL_EVENT, handleOpen)
 	}, [])
 
-	useLayoutEffect(() => {
-		if (!isOpen || !panel.current) return
-		if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return
-		gsap.fromTo(
-			panel.current,
-			{ autoAlpha: 0, y: 24, scale: 0.96 },
-			{ autoAlpha: 1, y: 0, scale: 1, duration: 0.28, ease: "power3.out" },
-		)
-	}, [isOpen])
+	// Entrance when the panel opens
+	useGSAP(
+		() => {
+			if (!isOpen || !window.matchMedia(MOTION_OK).matches) return
+			gsap.fromTo(
+				panel.current,
+				{ autoAlpha: 0, y: 24, scale: 0.96 },
+				{ autoAlpha: 1, y: 0, scale: 1, duration: 0.28, ease: "power3.out" },
+			)
+		},
+		{ dependencies: [isOpen] },
+	)
+
+	// Small pulse on resize only, so it never competes with the entrance
+	useGSAP(
+		() => {
+			if (wasExpanded.current === expanded) return
+			wasExpanded.current = expanded
+			if (!panel.current || !window.matchMedia(MOTION_OK).matches) return
+			gsap.fromTo(
+				panel.current,
+				{ scale: 0.99 },
+				{ scale: 1, duration: 0.22, ease: "power2.out", overwrite: "auto" },
+			)
+		},
+		{ dependencies: [expanded] },
+	)
 
 	useEffect(() => {
 		if (log.current) log.current.scrollTop = log.current.scrollHeight
@@ -70,12 +93,6 @@ export function InteractiveTerminal() {
 		window.addEventListener("keydown", handleKeyDown)
 		return () => window.removeEventListener("keydown", handleKeyDown)
 	}, [isOpen, closeTerminal])
-
-	useEffect(() => {
-		if (!isOpen || !panel.current || window.matchMedia("(prefers-reduced-motion: reduce)").matches)
-			return
-		gsap.fromTo(panel.current, { scale: 0.99 }, { scale: 1, duration: 0.22, ease: "power2.out" })
-	}, [expanded, isOpen])
 
 	function execute(command: string) {
 		if (!command.trim()) return

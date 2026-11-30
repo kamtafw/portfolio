@@ -1,21 +1,27 @@
+import { useEffect } from "react"
+
 import { Layout } from "@/components/layout"
 import { ThemeProvider } from "@/components/theme/theme-provider"
-import Home from "./sections/home"
-import Projects from "./sections/projects"
-import Work from "./sections/work"
-import About from "./sections/about"
-import Contact from "./sections/contact"
-import { useGsapReveal } from "./hooks/use-gsap-reveal"
-import { TooltipProvider } from "./components/ui/tooltip"
-import { Toaster } from "sonner"
-import { SectionNavigationProvider } from "./components/layout/section-navigation"
+import { TooltipProvider } from "@/components/ui/tooltip"
+import { Toaster } from "@/components/ui/sonner"
+import { SectionNavigationProvider } from "@/components/layout/section-navigation"
+import { ScrollTrigger } from "@/lib/gsap"
+import Home from "@/sections/home"
+import Projects from "@/sections/projects"
+import Work from "@/sections/work"
+import About from "@/sections/about"
+import Contact from "@/sections/contact"
+import { TechnologiesTools } from "@/components/portfolio/technologies-tools"
 
 function Portfolio() {
-	useGsapReveal()
+	useEffect(() => {
+		void document.fonts.ready.then(() => ScrollTrigger.refresh(true))
+	}, [])
 
 	return (
 		<Layout>
 			<Home />
+			<TechnologiesTools />
 			<Projects />
 			<Work />
 			<About />
