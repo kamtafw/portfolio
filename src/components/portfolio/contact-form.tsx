@@ -30,8 +30,6 @@ export function ContactForm() {
 	async function handleSubmit(event: FormEvent<HTMLFormElement>) {
 		event.preventDefault()
 
-		console.log("HELLO WORLD.")
-
 		if (inFlight.current) return
 
 		const form = event.currentTarget
@@ -46,8 +44,6 @@ export function ContactForm() {
 		}
 
 		const failed: Status = { state: "failed", mailto: createContactMailto(contact) }
-
-		console.log("SENDING message. ACCESS_KEY:", ACCESS_KEY)
 
 		if (!ACCESS_KEY) {
 			console.warn("VITE_WEB3FORMS_ACCESS_KEY is not set, so the contact form cannot send.")
@@ -75,7 +71,7 @@ export function ContactForm() {
 		<form data-stagger onSubmit={handleSubmit} className="space-y-6">
 			<div data-stagger-item className="space-y-2">
 				<Label htmlFor="name" className="font-mono text-sm">
-					<span className="text-primary">//</span> Name
+					<span className="text-primary">$</span> Name
 				</Label>
 				<Input
 					id="name"
@@ -91,7 +87,7 @@ export function ContactForm() {
 
 			<div data-stagger-item className="space-y-2">
 				<Label htmlFor="email" className="font-mono text-sm">
-					<span className="text-primary">//</span> Email
+					<span className="text-primary">$</span> Email
 				</Label>
 				<Input
 					id="email"
@@ -108,7 +104,7 @@ export function ContactForm() {
 
 			<div data-stagger-item className="space-y-2">
 				<Label htmlFor="message" className="font-mono text-sm">
-					<span className="text-primary">//</span> Message
+					<span className="text-primary">$</span> Message
 				</Label>
 				<Textarea
 					id="message"

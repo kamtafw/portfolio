@@ -32,14 +32,16 @@ export async function sendContactMessage(
 			access_key: accessKey,
 			subject: `Portfolio inquiry from ${contact.name}`,
 			...contact,
-			botcheck,
+			// Like an HTML checkbox, the honeypot is only sent when ticked
+			...(botcheck && { botcheck }),
 		}),
 		signal: AbortSignal.timeout(TIMEOUT_MS),
 	})
 
-	const result: { success?: boolean } = await response.json()
+	const result: { success?: boolean; message?: string } = await response.json()
 
 	if (!response.ok || !result.success) {
-		throw new Error(`Message was not accepted (status ${response.status})`)
+		const reason = result.message ?? "no reason given"
+		throw new Error(`Message was not accepted (status ${response.status}): ${reason}`)
 	}
 }
