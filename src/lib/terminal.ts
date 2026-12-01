@@ -53,7 +53,7 @@ export function runCommand(raw: string): { output: string; action?: string } {
 		case "contact":
 			return { output: "Let's build something worth shipping.", action: "contact" }
 		case "resume":
-			return { output: "Opening resume.pdf in a new tab.", action: "resume" }
+			return { output: "Opening my resume in a new tab.", action: "resume" }
 		case "theme":
 			return { output: "Theme switched.", action: "theme" }
 		case "clear":

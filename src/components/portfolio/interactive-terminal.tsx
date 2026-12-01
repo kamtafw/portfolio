@@ -9,6 +9,7 @@ import {
 	type SectionId,
 } from "@/components/layout/section-navigation"
 import { gsap, MOTION_OK, useGSAP } from "@/lib/gsap"
+import { RESUME_URL } from "@/data/links"
 
 const OPEN_TERMINAL_EVENT = "portfolio:open-terminal"
 
@@ -105,7 +106,7 @@ export function InteractiveTerminal() {
 		else setEntries((previous) => [...previous.slice(-39), { command, output: result.output }])
 
 		if (result.action === "theme") setTheme(resolvedTheme === "dark" ? "light" : "dark")
-		else if (result.action === "resume") window.open("/resume.pdf", "_blank", "noopener,noreferrer")
+		else if (result.action === "resume") window.open(RESUME_URL, "_blank", "noopener,noreferrer")
 		else if (result.action === "close") closeTerminal()
 		else if (result.action && sectionIds.includes(result.action as SectionId)) {
 			scrollToSection(result.action as SectionId)
